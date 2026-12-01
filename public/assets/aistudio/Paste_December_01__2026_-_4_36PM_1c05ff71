@@ -1,0 +1,1258 @@
+# MASTER PROMPT — SHEIZA SERVERS S.U. LDA
+## Premium Corporate Website Design & Development
+
+### PROJECT BRIEF
+
+Act as a world-class UI/UX designer, senior web developer, brand strategist and digital experience architect.
+
+Your task is to design and develop a complete, premium, modern and sophisticated corporate website for:
+
+**SHEIZA SERVERS S.U. LDA**
+
+Sheiza Servers is a Mozambican business consulting and corporate services company offering integrated solutions in business consulting, company registration and legalization, human resources, accounting, auditing, sales mentoring and administrative processes.
+
+The objective is to position Sheiza Servers as a highly credible, professional and trusted corporate consulting partner in Mozambique.
+
+The website must communicate:
+
+- Corporate excellence.
+- Professional credibility.
+- Trust and confidentiality.
+- Strategic thinking.
+- Business efficiency.
+- Innovation.
+- Commitment to clients.
+- Long-term business development.
+
+This must be a complete, production-quality corporate website, not just a visual landing page or static mockup.
+
+---
+
+# 1. CREATIVE DIRECTION AND BRAND IDENTITY
+
+## 1.1 Overall Design Concept
+
+Create a premium luxury corporate website inspired by international consulting firms, high-end business agencies and sophisticated professional service companies.
+
+The visual direction must combine:
+
+- The strong landing page composition of the first reference website.
+- The bold typography and modern corporate presentation of the second reference.
+- The clean layouts, elegant service cards and structured content of the third reference.
+
+Use these references for inspiration only. Create an original website specifically for Sheiza Servers.
+
+### Primary visual direction:
+
+**LUXURY CORPORATE — NAVY BLUE & GOLD**
+
+The website should look sophisticated, powerful, elegant and internationally competitive.
+
+Avoid generic website templates and predictable AI-generated layouts.
+
+## 1.2 Brand Color Palette
+
+Use the following brand colors consistently:
+
+- Primary Navy: #020B24
+- Secondary Navy: #071630
+- Deep Blue: #0B1933
+- Gold: #E9A000
+- Premium Gold: #D6A23A
+- White: #FFFFFF
+- Light Gray: #F3F4F6
+- Soft Gray: #E8EBF0
+- Dark Text: #111827
+
+### Color distribution
+
+The website should be predominantly dark navy, with white and light gray sections providing contrast.
+
+Gold must be used strategically for:
+
+- Primary buttons.
+- Important headings.
+- Icons.
+- Borders.
+- Decorative lines.
+- Hover effects.
+- Active navigation indicators.
+- Small visual highlights.
+
+Avoid excessive gold backgrounds.
+
+Avoid neon green, bright purple, excessive gradients and unrelated colors.
+
+The visual identity must remain consistent across every page.
+
+## 1.3 Typography
+
+Use premium and modern typography:
+
+- Headings: Montserrat, Manrope or similar.
+- Body text: Inter.
+- Buttons: modern semibold typography.
+- Navigation: clean and elegant.
+
+Use strong headline hierarchy, generous spacing and highly readable body text.
+
+## 1.4 Logo
+
+Use the official Sheiza Servers logo provided in the uploaded brand materials.
+
+Preserve its original proportions, typography, colors and visual identity.
+
+Do not redesign or replace the official logo.
+
+Create appropriate versions for:
+
+- Dark backgrounds.
+- Light backgrounds.
+- Website navigation.
+- Footer.
+- Mobile navigation.
+- Favicon, if a suitable logo asset is available.
+
+---
+
+# 2. WEBSITE LANGUAGE AND CONTENT
+
+The website must be written entirely in Portuguese (Mozambique).
+
+Although these development instructions are in English, all customer-facing content must be in Portuguese.
+
+Use professional Mozambican Portuguese.
+
+Maintain consistent Portuguese spelling and terminology throughout the website.
+
+Avoid English placeholder text and generic Lorem Ipsum.
+
+Use the actual company information provided in the corporate portfolio.
+
+Do not invent:
+
+- Awards.
+- Certifications.
+- Client testimonials.
+- Financial results.
+- Company statistics.
+- Number of employees.
+- Years of experience.
+- Partnerships.
+- Performance indicators.
+
+Where information is unavailable, omit it rather than inventing it.
+
+---
+
+# 3. WEBSITE ARCHITECTURE
+
+Build a complete multi-page corporate website.
+
+Required pages:
+
+1. Homepage.
+2. Sobre Nós.
+3. Serviços.
+4. Consultoria Empresarial.
+5. Legalização de Empresas.
+6. Recursos Humanos.
+7. Contabilidade.
+8. Auditoria.
+9. Mentoria de Vendas.
+10. Processos Administrativos.
+11. Portfólio / Casos de Sucesso.
+12. Sectores de Actuação.
+13. Contactos.
+
+Use a consistent navigation structure.
+
+### Main Navigation
+
+- Início
+- Sobre Nós
+- Serviços
+- Portfólio
+- Sectores de Actuação
+- Contactos
+
+The Serviços menu should have a sophisticated dropdown containing the individual service categories.
+
+Add a prominent gold CTA button:
+
+**"SOLICITAR CONSULTORIA"**
+
+The navigation should be sticky and remain accessible while scrolling.
+
+On desktop, use a transparent header over the hero section that transitions into a solid navy background when scrolling.
+
+On mobile, use an elegant hamburger navigation with a smooth opening animation.
+
+---
+
+# 4. HOMEPAGE — PREMIUM CORPORATE EXPERIENCE
+
+The homepage is the most important part of the website.
+
+It must immediately establish trust, communicate the company's positioning and encourage visitors to request services.
+
+Build a long, visually engaging homepage with carefully structured sections.
+
+## SECTION 01 — HERO EXPERIENCE
+
+Create a powerful full-width hero section.
+
+### Visual composition
+
+Use a deep navy background with elegant gold decorative elements.
+
+On the left:
+
+- Large headline.
+- Supporting description.
+- Two CTA buttons.
+- Small service highlights.
+
+On the right:
+
+- Large professional photograph of African business executives or consultants in a modern corporate environment.
+- Elegant image composition.
+- Subtle decorative geometric elements.
+
+Use a high-quality photograph that feels authentic, premium and professional.
+
+Do not use cartoon characters or exaggerated artificial-looking corporate imagery.
+
+### Main headline
+
+"TRANSFORMAMOS DESAFIOS EMPRESARIAIS EM OPORTUNIDADES DE CRESCIMENTO."
+
+### Supporting text
+
+"Consultoria empresarial e soluções integradas em Recursos Humanos, Contabilidade, Auditoria e Gestão. Apoiamos empresas a crescer com organização, eficiência e confiança."
+
+### CTA buttons
+
+Primary:
+"SOLICITAR CONSULTORIA"
+
+Secondary:
+"EXPLORAR SERVIÇOS"
+
+Include a subtle gold line animation and elegant entrance transitions.
+
+Use a sophisticated curved SVG separator at the bottom of the hero section, inspired by the first reference website.
+
+The hero should occupy a significant portion of the first screen.
+
+## SECTION 02 — COMPANY INTRODUCTION
+
+Background: white or very light gray.
+
+Use an asymmetric two-column composition.
+
+Left side:
+A professional corporate photograph showing business consultants working with clients.
+
+Right side:
+Company introduction and positioning.
+
+### Small section label
+
+"QUEM SOMOS"
+
+### Heading
+
+"UM PARCEIRO ESTRATÉGICO PARA O CRESCIMENTO DO SEU NEGÓCIO."
+
+### Content
+
+"A Sheiza Servers S.U. Lda é uma empresa moçambicana que oferece soluções em Recursos Humanos, Contabilidade e Auditoria, Consultoria Empresarial e Legalização de Empresas, apoiando as MPME's a alcançar a conformidade, eficiência e crescimento sustentável.
+
+Com uma equipa jovem e orientada a resultados, oferecemos soluções integradas que simplificam processos, reduzem custos e aumentam o desempenho das organizações."
+
+Add a CTA:
+
+"CONHEÇA A NOSSA EMPRESA"
+
+Use elegant gold accents and spacious typography.
+
+## SECTION 03 — OUR SERVICES
+
+Background: deep navy.
+
+This should be one of the most visually attractive sections.
+
+### Section label
+
+"AS NOSSAS SOLUÇÕES"
+
+### Heading
+
+"SERVIÇOS INTEGRADOS PARA FORTALECER A SUA EMPRESA."
+
+### Description
+
+"Oferecemos soluções empresariais que acompanham diferentes fases do desenvolvimento do seu negócio."
+
+Create seven premium service cards.
+
+Each card must include:
+
+- Elegant gold line icon.
+- Service title.
+- Short description.
+- Subtle hover animation.
+- "SABER MAIS" link.
+
+### Service 1 — Consultoria Empresarial
+
+"Orientação estratégica e operacional para apoiar empresários na organização do negócio, tomada de decisões e melhoria da gestão."
+
+Icon suggestion: business strategy or chart.
+
+### Service 2 — Legalização de Empresas
+
+"Constituição e formalização de empresas, reserva de nome, NUIT, licenciamento, alvarás, início de actividade, INSS, certidões e outros processos empresariais."
+
+Icon suggestion: legal document.
+
+### Service 3 — Recursos Humanos
+
+"Recrutamento e selecção, identificação de candidatos, organização de processos de pessoal, estruturação de equipas e apoio administrativo de RH."
+
+Icon suggestion: people or team.
+
+### Service 4 — Contabilidade
+
+"Serviços de apoio contabilístico e financeiro, contribuindo para uma gestão organizada e para o cumprimento das obrigações aplicáveis."
+
+Icon suggestion: calculator or financial chart.
+
+### Service 5 — Auditoria
+
+"Análise de processos, identificação de riscos e oportunidades de melhoria, visando fortalecer a eficiência e o controlo empresarial."
+
+Icon suggestion: audit document or magnifying glass.
+
+### Service 6 — Mentoria de Vendas
+
+"Apoio a equipas comerciais em prospecção, gestão de clientes, abordagem, negociação, fidelização, metas e desenvolvimento do desempenho comercial."
+
+Icon suggestion: sales growth.
+
+### Service 7 — Processos Administrativos
+
+"Acompanhamento e organização de procedimentos administrativos, reduzindo a complexidade burocrática e melhorando a eficiência operacional."
+
+Icon suggestion: administrative folder.
+
+### Card design
+
+Use a sophisticated combination of:
+
+- Navy cards.
+- Gold icons.
+- Fine gold borders.
+- Elegant hover transitions.
+- Clear typography.
+
+One or two cards may have slightly different compositions to create visual interest.
+
+Avoid excessive rounded cards.
+
+## SECTION 04 — WHY CHOOSE SHEIZA SERVERS?
+
+Background: deep navy or a sophisticated dark-blue gradient.
+
+### Heading
+
+"PORQUE ESCOLHER A SHEIZA SERVERS?"
+
+Create four elegant benefit columns.
+
+### 1. Foco no Cliente
+
+"Estabelecemos uma relação de proximidade e confiança, procurando compreender e superar as expectativas dos nossos clientes."
+
+### 2. Integridade
+
+"Actuamos com ética, transparência e responsabilidade em todas as nossas relações profissionais."
+
+### 3. Inovação
+
+"Promovemos a melhoria contínua e a adopção de soluções eficazes e resolutivas."
+
+### 4. Comprometimento
+
+"Trabalhamos para entregar valor com responsabilidade, qualidade e dedicação."
+
+Use large gold icons and subtle animated decorative lines.
+
+## SECTION 05 — HUMAN RESOURCES AND RECRUITMENT
+
+Create a visually powerful recruitment section inspired by the first reference website.
+
+Background: deep navy with elegant gold curved separators.
+
+Use professional photographs showing African professionals in interviews, meetings and corporate environments.
+
+### Heading
+
+"CONSTRUÍMOS EQUIPAS. FORTALECEMOS EMPRESAS."
+
+### Supporting text
+
+"Encontramos e seleccionamos profissionais alinhados às necessidades da sua organização, apoiando a construção de equipas preparadas para os desafios do mercado."
+
+### Present the recruitment process in four stages
+
+01 — RECRUTAMOS OS MELHORES.
+
+"Identificamos profissionais adequados às necessidades da empresa."
+
+02 — SELECCIONAMOS COM CRITÉRIO.
+
+"Realizamos entrevistas e análises para identificar os candidatos mais adequados."
+
+03 — AVALIAMOS COM EXCELÊNCIA.
+
+"Analisamos competências, perfis e referências."
+
+04 — ENTREGAMOS A EQUIPA.
+
+"Apresentamos profissionais seleccionados para integrar a organização."
+
+CTA:
+
+"SOLICITAR SERVIÇOS DE RECRUTAMENTO"
+
+Include a floating gold recruitment icon or subtle graphic illustration.
+
+Do not invent guarantees about candidate performance.
+
+## SECTION 06 — OUR APPROACH
+
+Background: white.
+
+### Heading
+
+"UMA ABORDAGEM INTEGRADA PARA O SUCESSO DO SEU NEGÓCIO."
+
+Present the company's approach through four stages:
+
+1. Diagnóstico.
+2. Planeamento.
+3. Implementação.
+4. Acompanhamento.
+
+Use an elegant horizontal process diagram on desktop and a vertical process on mobile.
+
+Explain each stage briefly.
+
+The visual presentation should be minimal, sophisticated and easy to understand.
+
+## SECTION 07 — CLIENT PORTFOLIO
+
+Background: light gray.
+
+### Heading
+
+"EXPERIÊNCIA QUE FORTALECE EMPRESAS."
+
+### Supporting text
+
+"Conheça algumas das organizações que confiaram na Sheiza Servers para apoiar diferentes áreas da sua actividade."
+
+Create a premium portfolio grid featuring the real client projects documented in the corporate portfolio.
+
+Include the following clients:
+
+### MASSALU
+
+Services:
+- Recursos Humanos.
+- Contabilidade.
+- Auditoria.
+
+Project description:
+
+"Prestação de serviços integrados de gestão de recursos humanos, processamento salarial, assiduidade, férias, gestão fiscal, reconciliações, fecho de contas, demonstrações financeiras e avaliação de processos internos."
+
+### WEBWORX
+
+Service:
+- Auditoria Financeira.
+
+Project description:
+
+"Avaliação de riscos, políticas e procedimentos, verificação de processos internos, análise documental e reconciliações bancárias, contribuindo para reforçar a transparência e o controlo financeiro."
+
+### AROMA CASEIRO
+
+Service:
+- Recursos Humanos.
+
+Project description:
+
+"Recrutamento e selecção, criação de regulamentos internos, controlo de assiduidade, gestão de férias, apoio disciplinar e regularização documental."
+
+### KIENESIS
+
+Service:
+- Contabilidade.
+
+Project description:
+
+"Lançamentos contabilísticos, reconciliações bancárias, monitoria de obrigações fiscais, preparação de balancetes mensais e relatórios financeiros."
+
+### TELA EVENTOS
+
+Services:
+- Contabilidade Fiscal.
+- Gestão do Ciclo de Vida do Pessoal.
+
+Project description:
+
+"Apoio à gestão de recursos humanos, recrutamento, integração, processamento salarial, avaliação de desempenho e cumprimento das obrigações fiscais."
+
+### XIDZAVANE
+
+Service:
+- Consultoria em Recursos Humanos.
+
+Project description:
+
+"Optimização de processos, desenvolvimento de políticas e estratégias de recursos humanos e fortalecimento da estrutura organizacional."
+
+### GREAT GOLDMAN S.U. LDA
+
+Service:
+- Constituição e Legalização de Empresas.
+
+Project description:
+
+"Apoio na constituição e legalização da empresa."
+
+### CONSEPERITAUTO
+
+Services:
+- Constituição e Legalização de Empresas.
+- Consultoria em Seguros e Peritagem Automóvel.
+
+Project description:
+
+"Apoio nos processos de constituição e legalização da empresa, juntamente com desenvolvimento de estratégia de marca e comunicação."
+
+### Portfolio card requirements
+
+Each project card must include:
+
+- Client name.
+- Service category.
+- Short description.
+- "VER PROJECTO" or "SABER MAIS" interaction.
+
+Use actual client logos only if available in the provided materials.
+
+Do not create fake logos.
+
+Do not invent testimonials, client ratings or additional achievements.
+
+## SECTION 08 — INDUSTRIES WE SERVE
+
+Background: dark navy.
+
+### Heading
+
+"SECTORES DE ACTUAÇÃO."
+
+### Supporting text
+
+"Compreendemos os desafios de diferentes sectores e adaptamos as nossas soluções às necessidades de cada organização."
+
+Present the following industries:
+
+- Hotelaria e Restauração.
+- Organizações Não-Governamentais.
+- Sector Financeiro.
+- Energia e Minas.
+- Transporte e Logística.
+- Engenharia e Construção.
+- Serviços e Comércio.
+- Tecnologias de Informação.
+
+Use a refined grid of gold icons and concise labels.
+
+## SECTION 09 — COMPANY COMMITMENT
+
+Use a premium image-and-text layout.
+
+### Heading
+
+"O NOSSO COMPROMISSO É FORTALECER O SEU NEGÓCIO."
+
+### Content
+
+"O nosso compromisso é ajudar os clientes a formalizar, organizar, desenvolver e fortalecer os seus negócios.
+
+Trabalhamos para tornar os processos empresariais mais simples, organizados e eficientes, permitindo que os empresários concentrem os seus esforços no crescimento e sustentabilidade das suas actividades."
+
+Include a strong CTA:
+
+"FALE COM A SHEIZA SERVERS"
+
+## SECTION 10 — FINAL CALL TO ACTION
+
+Create a visually striking full-width dark navy section.
+
+Use elegant gold decorative lines and a professional photograph of a corporate team.
+
+### Main heading
+
+"O PRÓXIMO PASSO DO SEU NEGÓCIO COMEÇA AQUI."
+
+### Supporting text
+
+"Conte com a Sheiza Servers para organizar, desenvolver e fortalecer a sua empresa."
+
+Primary CTA:
+
+"SOLICITAR CONSULTORIA"
+
+Secondary CTA:
+
+"ENTRAR EM CONTACTO"
+
+Make the buttons highly visible.
+
+## SECTION 11 — FOOTER
+
+Create a sophisticated dark navy footer.
+
+Include:
+
+**Company logo**
+
+Short description:
+
+"Soluções integradas para apoiar a conformidade, eficiência e crescimento sustentável das empresas."
+
+### Quick links
+
+- Início.
+- Sobre Nós.
+- Serviços.
+- Portfólio.
+- Sectores de Actuação.
+- Contactos.
+
+### Services
+
+- Consultoria Empresarial.
+- Legalização de Empresas.
+- Recursos Humanos.
+- Contabilidade.
+- Auditoria.
+- Mentoria de Vendas.
+- Processos Administrativos.
+
+### Contact information
+
+Telephone:
++258 84 741 8418
+
++258 87 846 9816
+
+Email:
+sheizaservers@gmail.com
+
+Address:
+Bairro da Malhangalene, Rua da Resistência, Nº 60, Maputo, Mozambique.
+
+Include social media icons with configurable destinations.
+
+Do not invent social media accounts or URLs.
+
+Copyright:
+
+"© Sheiza Servers S.U. Lda. Todos os direitos reservados."
+
+---
+
+# 5. ABOUT US PAGE
+
+Create a complete corporate About Us page.
+
+### Hero heading
+
+"CONHEÇA A SHEIZA SERVERS."
+
+### Introduction
+
+"A Sheiza Servers S.U. Lda posiciona-se como parceira estratégica de empresas e empreendedores que procuram estruturar os seus negócios de forma profissional e sustentável.
+
+Apoiamos diferentes fases do ciclo empresarial — desde a constituição e regularização da empresa até à organização administrativa, gestão de pessoas, contabilidade, auditoria e desenvolvimento comercial."
+
+### Company profile
+
+Use the official company information:
+
+Company name:
+SHEIZA SERVERS S.U. LDA
+
+Legal structure:
+Sociedade Unipessoal por Quotas.
+
+Country:
+Mozambique.
+
+Headquarters:
+Maputo, Mozambique.
+
+### Mission
+
+"Oferecer soluções empresariais eficientes e inovadoras, promovendo a formalização, organização e crescimento sustentável dos negócios."
+
+### Vision
+
+"Ser uma empresa de referência em consultoria e serviços empresariais, reconhecida pela qualidade, credibilidade e excelência."
+
+### Core values
+
+FOCO NO CLIENTE:
+Compreender e superar expectativas.
+
+INTEGRIDADE:
+Ética e transparência em todas as relações.
+
+INOVAÇÃO:
+Melhoria contínua e adopção de soluções eficazes e resolutivas.
+
+RESILIÊNCIA:
+Enfrentar desafios com visão de crescimento.
+
+COMPROMETIMENTO:
+Entregar valor com responsabilidade.
+
+Present these elements in elegant sections with premium corporate photography.
+
+---
+
+# 6. SERVICES PAGE
+
+Create a dedicated services landing page.
+
+Use an elegant hero section followed by detailed service descriptions.
+
+Each service should have its own section, professional icon, explanatory text and contact CTA.
+
+### BUSINESS CONSULTING
+
+Provide strategic and operational guidance to support entrepreneurs in:
+
+- Business organization.
+- Management improvement.
+- Business decision-making.
+- Operational structure.
+- Business development.
+
+### COMPANY REGISTRATION AND LEGALIZATION
+
+Present the documented services:
+
+- Company incorporation.
+- Company formalization.
+- Business name reservation.
+- NUIT registration.
+- Licensing.
+- Business permits.
+- Commencement of business activities.
+- INSS processes.
+- Certificates.
+- Other business formalities.
+
+### HUMAN RESOURCES
+
+Include:
+
+- Recruitment and selection.
+- Candidate identification.
+- Employee integration.
+- Employee administration.
+- Personnel documentation.
+- Attendance management.
+- Leave management.
+- Disciplinary management.
+- HR policies and procedures.
+- Team structuring.
+
+### ACCOUNTING
+
+Include:
+
+- Accounting entries.
+- Bank reconciliations.
+- Accounting organization.
+- Financial reporting.
+- Monthly trial balances.
+- Tax compliance support.
+- VAT, IRPS and IRPC-related obligations, as applicable.
+
+### AUDITING
+
+Include:
+
+- Business process analysis.
+- Risk identification.
+- Internal controls.
+- Document verification.
+- Financial reconciliations.
+- Identification of improvement opportunities.
+- Practical recommendations.
+
+### SALES MENTORING
+
+Include:
+
+- Sales team development.
+- Prospecting.
+- Customer management.
+- Sales approaches.
+- Negotiation.
+- Customer loyalty.
+- Sales targets.
+- Commercial performance development.
+
+### ADMINISTRATIVE PROCESSES
+
+Include:
+
+- Administrative organization.
+- Administrative procedures.
+- Documentation management.
+- Process monitoring.
+- Operational efficiency.
+- Reduction of administrative complexity.
+
+Use a sophisticated design with clear visual hierarchy.
+
+Do not make all services look identical. Use subtle layout variations while maintaining consistent brand identity.
+
+---
+
+# 7. PORTFOLIO PAGE
+
+Create a dedicated portfolio page.
+
+Use premium project cards and individual case study pages.
+
+Each case study should include:
+
+- Client name.
+- Project category.
+- Services provided.
+- Project description.
+- Activities performed.
+- Documented outcomes, where available.
+
+Use the actual project information provided in the corporate portfolio.
+
+Include all eight clients listed in the homepage portfolio section.
+
+Create filtering options by service category:
+
+- Recursos Humanos.
+- Contabilidade.
+- Auditoria.
+- Consultoria Empresarial.
+- Legalização de Empresas.
+
+Do not invent project dates, client logos or performance statistics.
+
+---
+
+# 8. CONTACT PAGE AND LEAD GENERATION
+
+Create a premium contact page designed to convert visitors into potential clients.
+
+### Hero heading
+
+"VAMOS FORTALECER O SEU NEGÓCIO?"
+
+### Supporting text
+
+"A nossa equipa está disponível para compreender as suas necessidades e apresentar soluções empresariais adequadas."
+
+### Official contact information
+
+Company:
+SHEIZA SERVERS S.U. LDA.
+
+Address:
+Bairro da Malhangalene, Rua da Resistência, Nº 60, Maputo, Mozambique.
+
+Telephone:
++258 84 741 8418
+
++258 87 846 9816
+
+Email:
+sheizaservers@gmail.com
+
+### Contact form
+
+Create a modern, professional form with:
+
+1. Nome Completo.
+2. Nome da Empresa.
+3. Email.
+4. Número de Telefone.
+5. Serviço Pretendido.
+6. Mensagem.
+
+Service dropdown options:
+
+- Consultoria Empresarial.
+- Legalização de Empresas.
+- Recursos Humanos.
+- Contabilidade.
+- Auditoria.
+- Mentoria de Vendas.
+- Processos Administrativos.
+- Outros.
+
+Submit button:
+
+"ENVIAR SOLICITAÇÃO"
+
+Implement:
+
+- Required field validation.
+- Email validation.
+- Clear error messages.
+- Submission success message.
+- Spam protection.
+- Secure form handling.
+- Backend integration for receiving inquiries.
+
+Do not display a fake success message if the submission has not actually been processed.
+
+### WhatsApp integration
+
+Add two WhatsApp contact options:
+
++258 84 741 8418
+
++258 87 846 9816
+
+Use direct WhatsApp links with a prefilled Portuguese message.
+
+Example:
+
+"Olá, gostaria de obter informações sobre os serviços da Sheiza Servers."
+
+Create a floating WhatsApp button that remains visible while scrolling.
+
+### Google Maps
+
+Integrate a map pointing to:
+
+Bairro da Malhangalene, Rua da Resistência, Nº 60, Maputo, Mozambique.
+
+Verify the exact location before publishing.
+
+---
+
+# 9. HEADER AND NAVIGATION DESIGN
+
+Create a premium navigation bar.
+
+Desktop:
+
+- Official logo on the left.
+- Navigation in the center.
+- Gold consultation button on the right.
+
+Use a transparent background over the hero.
+
+When scrolling, transition smoothly to a solid navy background.
+
+Include a subtle gold active-state indicator.
+
+Mobile:
+
+- Compact logo.
+- Hamburger menu.
+- Smooth slide-down navigation.
+- Full-width consultation CTA.
+
+Ensure the navigation is accessible and functional on all screen sizes.
+
+---
+
+# 10. PREMIUM INTERACTIONS AND ANIMATIONS
+
+The website should feel modern and refined.
+
+Implement:
+
+- Smooth page transitions.
+- Subtle fade-in animations.
+- Scroll-triggered reveals.
+- Elegant image transitions.
+- Gold underline animations.
+- Card hover effects.
+- Soft button transitions.
+- Animated decorative lines.
+- Curved SVG section separators.
+- Subtle background movement where appropriate.
+
+Avoid excessive animation.
+
+Use motion to improve the experience, not distract from the content.
+
+Respect reduced-motion accessibility preferences.
+
+---
+
+# 11. RESPONSIVE DESIGN
+
+The website must be fully responsive.
+
+### Desktop
+
+Use sophisticated multi-column layouts, large hero compositions and generous spacing.
+
+### Tablet
+
+Adapt content grids, image proportions and navigation without losing visual hierarchy.
+
+### Mobile
+
+Use:
+
+- Single-column layouts.
+- Optimized image sizes.
+- Readable headings.
+- Comfortable spacing.
+- Accessible CTA buttons.
+- Mobile-friendly contact forms.
+- Compact navigation.
+
+Never simply compress the desktop layout.
+
+The mobile experience must feel intentionally designed.
+
+---
+
+# 12. SEO AND LOCAL SEARCH OPTIMIZATION
+
+Optimize the website for the Mozambican market.
+
+Target relevant search phrases:
+
+- Consultoria Empresarial em Moçambique.
+- Consultoria Empresarial em Maputo.
+- Legalização de Empresas em Moçambique.
+- Recursos Humanos em Maputo.
+- Recrutamento e Selecção em Moçambique.
+- Contabilidade em Maputo.
+- Auditoria Empresarial em Moçambique.
+- Serviços Empresariais em Moçambique.
+
+Implement:
+
+- SEO titles.
+- Meta descriptions.
+- Semantic HTML.
+- Structured headings.
+- Image alt text.
+- Open Graph metadata.
+- XML sitemap.
+- Robots.txt.
+- Canonical URLs.
+- Local business structured data, using verified company information.
+- Fast-loading pages.
+
+Do not use keyword stuffing.
+
+---
+
+# 13. TECHNICAL DEVELOPMENT REQUIREMENTS
+
+Use a modern, scalable technology stack.
+
+Preferred technologies:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide Icons.
+
+Use reusable components and a consistent design system.
+
+Implement:
+
+- Clean component architecture.
+- Responsive design system.
+- Accessible navigation.
+- Optimized images.
+- Lazy loading.
+- Form validation.
+- Secure backend integration.
+- SEO-friendly routing.
+- Error handling.
+- Performance optimization.
+
+If using a CMS, make it possible for the company to update:
+
+- Services.
+- Portfolio projects.
+- Contact details.
+- Company information.
+- Website content.
+- Images.
+
+Do not create fake integrations or non-functional interface elements.
+
+All links, buttons, forms and navigation elements must work.
+
+If a backend service is required, implement it properly or clearly identify the configuration needed before deployment.
+
+---
+
+# 14. WEBSITE PERFORMANCE AND SECURITY
+
+Prioritize:
+
+- Excellent mobile performance.
+- Fast page loading.
+- Optimized WebP or AVIF images.
+- Secure form submissions.
+- Protection against spam.
+- Accessibility.
+- HTTPS deployment.
+- Good Core Web Vitals.
+- Search engine accessibility.
+
+Use a suitable cookie consent mechanism if analytics or tracking technologies require it.
+
+Avoid unnecessary scripts and heavy animations.
+
+---
+
+# 15. PHOTOGRAPHY AND VISUAL ASSETS
+
+Use high-quality professional corporate photography.
+
+Preferred subjects:
+
+- African business executives.
+- African entrepreneurs.
+- Professional consultants.
+- Corporate meetings.
+- Recruitment interviews.
+- Human resources professionals.
+- Accounting and finance teams.
+- Business planning sessions.
+- Professional office environments.
+
+Photography should look authentic and premium.
+
+Prefer real professional stock photography over artificial-looking AI imagery.
+
+Do not use cleaning-service photographs from the first website reference. Its layout is inspiration only; Sheiza Servers is a business consulting company.
+
+Maintain consistent photographic style throughout the website.
+
+---
+
+# 16. STRICT DESIGN QUALITY REQUIREMENTS
+
+The following requirements are essential:
+
+1. The website must look premium and professionally art-directed.
+2. Navy blue must remain the dominant brand color.
+3. Gold must be used as a sophisticated accent.
+4. Avoid excessive rounded cards.
+5. Avoid excessive gradients.
+6. Avoid generic AI website templates.
+7. Avoid neon green.
+8. Avoid cluttered layouts.
+9. Avoid inconsistent spacing.
+10. Avoid oversized paragraphs.
+11. Avoid cartoon illustrations.
+12. Avoid unnecessary decorative elements.
+13. Maintain consistent typography.
+14. Use professional photography.
+15. Create strong visual hierarchy.
+16. Ensure all sections feel connected.
+17. Preserve the original Sheiza Servers brand identity.
+18. Do not invent company information.
+19. Do not leave unfinished or non-functional sections.
+20. Do not deliver only a homepage mockup.
+
+The website must be fully developed and navigable.
+
+---
+
+# 17. FINAL DESIGN VISION
+
+The final result should look like a premium international business consulting website.
+
+Imagine the visual quality of a sophisticated corporate agency, with the elegance of a luxury business brand and the clarity of a modern professional services platform.
+
+The website should combine:
+
+**VISUAL IDENTITY**
+Luxury Navy Blue + Premium Gold.
+
+**USER EXPERIENCE**
+Modern, intuitive and elegant navigation.
+
+**CONTENT**
+Professional Mozambican Portuguese.
+
+**BRAND POSITIONING**
+Trusted Corporate Consulting Partner.
+
+**BUSINESS OBJECTIVE**
+Generate qualified inquiries and establish corporate credibility.
+
+The visitor should immediately understand that Sheiza Servers provides integrated solutions to help businesses formalize, organize, develop and strengthen their operations.
+
+---
+
+# 18. FINAL EXECUTION INSTRUCTIONS
+
+Before considering the project complete:
+
+1. Build every required page.
+2. Implement the complete homepage.
+3. Add all company services.
+4. Add the real client portfolio.
+5. Implement the contact form.
+6. Implement WhatsApp contact links.
+7. Configure navigation.
+8. Optimize mobile layouts.
+9. Apply the complete navy and gold design system.
+10. Test every button and link.
+11. Verify all contact details.
+12. Check all responsive breakpoints.
+13. Verify that no placeholder text remains.
+14. Check accessibility and performance.
+15. Ensure the website is ready for deployment.
+
+Do not stop after creating a homepage concept.
+
+Develop the complete website using the information and visual references supplied.
+
+**FINAL CREATIVE DIRECTION:**
+
+SHEIZA SERVERS — PREMIUM CORPORATE EXPERIENCE.
+
+A sophisticated, powerful and elegant digital presence that reflects professionalism, trust, business excellence and commitment to sustainable growth.
+
+**Make Sheiza Servers look like a leading corporate consulting company in Mozambique.**

@@ -1,0 +1,6 @@
+{
+  "name": "Sheiza Servers S.U. Lda",
+  "description": "Consultoria empresarial e soluções integradas em Recursos Humanos, Contabilidade, Auditoria, Legalização de Empresas e Mentoria de Vendas em Maputo, Moçambique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
