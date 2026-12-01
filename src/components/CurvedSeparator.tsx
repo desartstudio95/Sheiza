@@ -21,7 +21,7 @@ export function CurvedSeparator({
       <svg
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"
-        className="w-full h-12 sm:h-16 md:h-20 block"
+        className="w-full h-8 sm:h-10 md:h-12 block"
       >
         <path
           d="M0,42 C320,92 1080,-8 1440,50 L1440,90 L0,90 Z"

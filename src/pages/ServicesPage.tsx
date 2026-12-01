@@ -11,17 +11,17 @@ export function ServicesPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#020B24] text-white pt-32 lg:pt-40 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-          <div className="max-w-3xl">
-            <div className="w-16 h-0.5 bg-[#E9A000] mb-6" />
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-3">
+      <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="max-w-2xl">
+            <div className="w-14 h-0.5 bg-[#E9A000] mb-4" />
+            <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
               Soluções Empresariais Integradas
             </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white [text-wrap:balance] mb-6">
-              SERVIÇOS ESPECIALIZADOS PARA CADA FASE DO SEU NEGÓCIO.
+            <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white [text-wrap:balance] mb-4">
+              Serviços Especializados Para Cada Fase do Seu Negócio.
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               Da formalização societária à gestão de recursos humanos, contabilidade,
               auditoria, mentoria comercial e organização administrativa.
             </p>
@@ -31,8 +31,8 @@ export function ServicesPage() {
       </section>
 
       {/* Detailed Service Sections with subtle alternating visual treatments */}
-      <section className="bg-white py-12 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
+      <section className="bg-white py-10 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-12">
           {CORPORATE_SERVICES.map((service, idx) => {
             const isDarkBlock = idx % 2 === 1;
 
@@ -40,7 +40,7 @@ export function ServicesPage() {
               <Reveal key={service.slug}>
                 <article
                   id={service.slug}
-                  className={`p-7 sm:p-10 lg:p-12 border rounded-[14px] transition-all duration-200 ${
+                  className={`p-6 sm:p-8 lg:p-9 border rounded-[14px] transition-all duration-200 ${
                     isDarkBlock
                       ? 'bg-[#020B24] text-white border-[#D6A23A]/35 shadow-xl shadow-black/20'
                       : 'bg-[#F3F4F6] text-[#111827] border-[#E8EBF0] shadow-sm'
@@ -65,7 +65,7 @@ export function ServicesPage() {
                       </div>
 
                       <h2
-                        className={`font-display font-bold text-2xl sm:text-3xl mb-4 ${
+                        className={`font-display font-semibold text-xl sm:text-2xl mb-3 ${
                           isDarkBlock ? 'text-white' : 'text-[#020B24]'
                         }`}
                       >
@@ -117,7 +117,7 @@ export function ServicesPage() {
                         }`}
                       >
                         <h3
-                          className={`font-display font-bold text-xs uppercase tracking-widest mb-5 ${
+                          className={`font-semibold text-xs uppercase tracking-widest mb-5 ${
                             isDarkBlock ? 'text-[#E9A000]' : 'text-[#D6A23A]'
                           }`}
                         >

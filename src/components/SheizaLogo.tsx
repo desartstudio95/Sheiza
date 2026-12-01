@@ -39,7 +39,7 @@ export function SheizaLogo({ variant = 'dark', compact = false }: SheizaLogoProp
         />
       </svg>
       <span
-        className={`font-display font-bold tracking-tight ${
+        className={`font-display font-semibold tracking-[-0.01em] ${
           compact ? 'text-base' : 'text-lg'
         } ${textColor}`}
       >

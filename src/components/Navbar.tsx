@@ -1,25 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { CORPORATE_SERVICES } from '../data/services';
+import { useScrollMeta } from '../hooks/useScrollDirection';
 import { useRouter } from '../router/RouterContext';
 import { SheizaLogo } from './SheizaLogo';
 
 export function Navbar() {
   const { pathname, navigate } = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+  const { direction, scrollY } = useScrollMeta();
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 32);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const scrolled = scrollY > 32;
+  const hiddenOnDown =
+    !shouldReduceMotion &&
+    direction === 'down' &&
+    scrollY > 140 &&
+    !mobileOpen &&
+    !servicesOpen;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -53,19 +62,29 @@ export function Navbar() {
   };
 
   const navLinkClasses = (active: boolean) =>
-    `relative py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A000] ${
+    `relative py-1.5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A000] ${
       active ? 'text-[#E9A000]' : 'text-white/85 hover:text-white'
     }`;
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        hiddenOnDown ? '-translate-y-full' : 'translate-y-0'
+      } ${
         scrolled || mobileOpen
           ? 'bg-[#020B24]/95 backdrop-blur-md border-b border-[#D6A23A]/20 shadow-lg shadow-black/20'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
+      {/* Hairline Gold Bi-Directional Reading Progress Thread */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progressScaleX }}
+          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#D6A23A] via-[#E9A000] to-[#F5C147] pointer-events-none"
+        />
+      )}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="/"
@@ -76,10 +95,10 @@ export function Navbar() {
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A000] shrink-0"
           aria-label="Sheiza Servers — Página Inicial"
         >
-          <span className="hidden sm:inline-flex">
+          <span className="hidden xl:inline-flex">
             <SheizaLogo variant="dark" />
           </span>
-          <span className="inline-flex sm:hidden">
+          <span className="inline-flex xl:hidden">
             <SheizaLogo variant="dark" compact />
           </span>
         </a>
@@ -87,7 +106,7 @@ export function Navbar() {
         {/* Zone 2: Desktop Navigation Links */}
         <nav
           aria-label="Navegação Principal"
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-6"
         >
           <a
             href="/"
@@ -226,7 +245,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleNav('/contactos')}
-            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-[#E9A000] text-[#020B24] hover:bg-[#D6A23A] transition-all duration-150 rounded-[9px] shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-[#E9A000] text-[#020B24] hover:bg-[#D6A23A] transition-all duration-150 rounded-[8px] shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Solicitar Consultoria
           </button>
@@ -236,9 +255,9 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-white hover:text-[#E9A000] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-white hover:text-[#E9A000] transition-colors cursor-pointer"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>

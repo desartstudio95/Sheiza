@@ -33,20 +33,20 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#020B24] text-white pt-32 lg:pt-40 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
           <button
             type="button"
             onClick={() => navigate('/servicos')}
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#D6A23A] hover:text-white transition-colors mb-6 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#D6A23A] hover:text-white transition-colors mb-5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Todos os Serviços</span>
           </button>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-3">
                 <span className="text-xs font-mono tabular-nums text-[#E9A000]">
                   SERVIÇO {service.index}
                 </span>
@@ -55,10 +55,10 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                   Sheiza Servers S.U. Lda
                 </span>
               </div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white [text-wrap:balance] mb-6">
+              <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white [text-wrap:balance] mb-4">
                 {service.title}
               </h1>
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-8 max-w-2xl">
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6 max-w-xl">
                 {service.fullIntro}
               </p>
               <button
@@ -66,7 +66,7 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
                 onClick={() =>
                   navigate(`/contactos?servico=${encodeURIComponent(service.title)}`)
                 }
-                className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-xs tracking-wider uppercase rounded-[9px] shadow-md shadow-black/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-xs tracking-wider uppercase rounded-[9px] shadow-md shadow-black/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>Solicitar {service.title}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -74,12 +74,12 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="border border-[#D6A23A]/35 p-2 bg-[#071630] rounded-[14px] shadow-xl shadow-black/30">
+              <div className="border border-[#D6A23A]/35 p-1.5 bg-[#071630] rounded-[14px] shadow-xl shadow-black/30">
                 <CorporateImage
                   src={CORPORATE_IMAGES[service.imageKey]}
                   alt={service.title}
                   priority
-                  className="w-full h-64 sm:h-80 object-cover rounded-[10px]"
+                  className="w-full h-56 sm:h-64 object-cover rounded-[10px]"
                 />
               </div>
             </div>
@@ -89,15 +89,15 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       </section>
 
       {/* Scope Breakdown */}
-      <section className="bg-white text-[#111827] py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="bg-white text-[#111827] py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-5">
               <Reveal>
-                <div className="w-14 h-14 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[12px] mb-6">
-                  <ServiceIcon iconKey={service.iconKey} className="w-7 h-7" />
+                <div className="w-11 h-11 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[10px] mb-4">
+                  <ServiceIcon iconKey={service.iconKey} className="w-5 h-5" />
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#020B24] mb-4 [text-wrap:balance]">
+                <h2 className="font-display font-semibold text-xl sm:text-2xl text-[#020B24] mb-3 [text-wrap:balance]">
                   O Que Incluímos Neste Serviço
                 </h2>
                 <p className="text-base text-[#111827]/75 leading-relaxed mb-6">
@@ -129,27 +129,27 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       </section>
 
       {/* Execution Methodology */}
-      <section className="bg-[#071630] text-white py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
+      <section className="bg-[#071630] text-white py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl mb-8">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-2">
               Como Executamos
             </p>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
+            <h2 className="font-display font-semibold text-xl sm:text-2xl text-white">
               Metodologia Aplicada ao Seu Negócio
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {APPROACH_STAGES.map((stage) => (
               <div
                 key={stage.step}
-                className="p-6 bg-[#020B24] border border-[#D6A23A]/30 rounded-[14px] shadow-lg shadow-black/20"
+                className="p-5 bg-[#020B24] border border-[#D6A23A]/30 rounded-[12px] shadow-lg shadow-black/20"
               >
                 <span className="block text-xs font-mono tabular-nums text-[#E9A000] font-bold mb-2">
                   {stage.step}
                 </span>
-                <h3 className="font-display font-bold text-lg text-white mb-2">
+                <h3 className="font-display font-bold text-base text-white mb-1.5">
                   {stage.title}
                 </h3>
                 <p className="text-sm text-white/75 leading-relaxed">
@@ -163,31 +163,31 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
       {/* Related Portfolio Projects if any */}
       {relatedProjects.length > 0 && (
-        <section className="bg-[#F3F4F6] text-[#111827] py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-10">
+        <section className="bg-[#F3F4F6] text-[#111827] py-12 lg:py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
                 Experiência Documentada
               </p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#020B24]">
+              <h2 className="font-display font-semibold text-xl sm:text-2xl text-[#020B24]">
                 Projectos Relacionados
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {relatedProjects.map((project) => (
                 <article
                   key={project.slug}
-                  className="bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-6 rounded-[16px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                  className="bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 rounded-[14px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="font-display font-bold text-lg text-[#020B24] mb-1.5">
+                    <h3 className="font-display font-bold text-base text-[#020B24] mb-1.5">
                       {project.clientName}
                     </h3>
                     <p className="text-xs font-medium text-[#D6A23A] mb-3">
                       {project.servicesProvided.join(' · ')}
                     </p>
-                    <p className="text-sm text-[#111827]/75 leading-relaxed mb-5">
+                    <p className="text-sm text-[#111827]/75 leading-relaxed mb-4">
                       {project.shortDescription}
                     </p>
                   </div>
@@ -210,9 +210,9 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       )}
 
       {/* Other Services Navigation */}
-      <section className="bg-white py-14 border-t border-[#E8EBF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="font-display font-bold text-sm uppercase tracking-wider text-[#020B24] mb-6">
+      <section className="bg-white py-10 border-t border-[#E8EBF0]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h3 className="font-semibold text-xs uppercase tracking-widest text-[#020B24] mb-5">
             Explore Outros Serviços
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

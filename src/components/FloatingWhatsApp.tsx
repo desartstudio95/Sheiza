@@ -6,12 +6,12 @@ export function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5">
       {open && (
         <div
           role="dialog"
           aria-label="Contactar via WhatsApp"
-          className="w-72 bg-[#071630] text-white border border-[#D6A23A]/40 shadow-2xl shadow-black/45 p-4 rounded-[14px]"
+          className="w-64 bg-[#071630] text-white border border-[#D6A23A]/40 shadow-2xl shadow-black/45 p-3.5 rounded-[12px]"
         >
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <span className="text-xs font-semibold tracking-wider uppercase text-[#E9A000]">
@@ -59,9 +59,9 @@ export function FloatingWhatsApp() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Falar com a Sheiza Servers via WhatsApp"
         aria-expanded={open}
-        className="h-12 px-4 inline-flex items-center gap-2.5 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-xs tracking-wider uppercase shadow-xl shadow-black/35 border border-[#020B24]/20 rounded-[10px] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+        className="h-11 px-3.5 inline-flex items-center gap-2 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-[11px] tracking-wider uppercase shadow-xl shadow-black/35 border border-[#020B24]/20 rounded-[9px] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
       >
-        <MessageCircle className="w-5 h-5" />
+        <MessageCircle className="w-4 h-4" />
         <span className="hidden sm:inline">WhatsApp</span>
       </button>
     </div>

@@ -11,17 +11,17 @@ export function IndustriesPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#020B24] text-white pt-32 lg:pt-40 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-          <div className="max-w-3xl">
-            <div className="w-16 h-0.5 bg-[#E9A000] mb-6" />
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-3">
+      <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="max-w-2xl">
+            <div className="w-14 h-0.5 bg-[#E9A000] mb-4" />
+            <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
               Sectores Económicos
             </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white [text-wrap:balance] mb-6">
-              SECTORES DE ACTUAÇÃO.
+            <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white [text-wrap:balance] mb-4">
+              Sectores de Actuação.
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               Compreendemos os desafios de diferentes sectores em Moçambique e adaptamos
               as nossas soluções às exigências operacionais, legais e financeiras de cada
               organização.
@@ -32,18 +32,18 @@ export function IndustriesPage() {
       </section>
 
       {/* Industries Grid */}
-      <section className="bg-white text-[#111827] py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <section className="bg-white text-[#111827] py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {INDUSTRIES.map((industry, idx) => (
               <Reveal key={industry.id} delay={idx * 0.04}>
-                <article className="h-full p-7 sm:p-8 bg-[#F3F4F6] border border-[#E8EBF0] hover:border-[#D6A23A] rounded-[14px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
+                <article className="h-full p-5 sm:p-6 bg-[#F3F4F6] border border-[#E8EBF0] hover:border-[#D6A23A] rounded-[14px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-4 mb-5">
-                      <div className="w-12 h-12 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[10px] shrink-0">
-                        <IndustryIcon iconKey={industry.iconKey} className="w-6 h-6" />
+                    <div className="flex items-center gap-3.5 mb-4">
+                      <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[9px] shrink-0">
+                        <IndustryIcon iconKey={industry.iconKey} className="w-5 h-5" />
                       </div>
-                      <h2 className="font-display font-bold text-xl text-[#020B24]">
+                      <h2 className="font-display font-bold text-lg text-[#020B24]">
                         {industry.name}
                       </h2>
                     </div>

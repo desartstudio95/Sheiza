@@ -34,17 +34,17 @@ export function ContactPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#020B24] text-white pt-32 lg:pt-40 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-          <div className="max-w-3xl">
-            <div className="w-16 h-0.5 bg-[#E9A000] mb-6" />
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-3">
+      <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="max-w-2xl">
+            <div className="w-14 h-0.5 bg-[#E9A000] mb-4" />
+            <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
               Atendimento Corporativo
             </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white [text-wrap:balance] mb-6">
-              VAMOS FORTALECER O SEU NEGÓCIO?
+            <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white [text-wrap:balance] mb-4">
+              Vamos Fortalecer o Seu Negócio?
             </h1>
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
               A nossa equipa está disponível para compreender as suas necessidades e
               apresentar soluções empresariais adequadas.
             </p>
@@ -54,12 +54,12 @@ export function ContactPage() {
       </section>
 
       {/* Main Contact Grid */}
-      <section className="bg-[#F3F4F6] text-[#111827] py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="bg-[#F3F4F6] text-[#111827] py-10 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Info & Direct Channels */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="bg-[#020B24] text-white p-7 sm:p-8 border border-[#D6A23A]/35 rounded-[14px] shadow-lg shadow-black/20">
+            <div className="lg:col-span-5 space-y-5">
+              <div className="bg-[#020B24] text-white p-6 sm:p-7 border border-[#D6A23A]/35 rounded-[14px] shadow-lg shadow-black/20">
                 <div className="flex items-center gap-3 mb-6">
                   <Building2 className="w-5 h-5 text-[#E9A000]" />
                   <h2 className="font-display font-bold text-lg tracking-tight">
@@ -118,26 +118,26 @@ export function ContactPage() {
               </div>
 
               {/* Direct WhatsApp Options */}
-              <div className="bg-white border border-[#E8EBF0] p-7 rounded-[14px] shadow-sm">
-                <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
+              <div className="bg-white border border-[#E8EBF0] p-6 rounded-[14px] shadow-sm">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-1.5">
                   Contacto Rápido
                 </p>
-                <h3 className="font-display font-bold text-xl text-[#020B24] mb-3">
+                <h3 className="font-display font-bold text-lg text-[#020B24] mb-2">
                   Atendimento Directo via WhatsApp
                 </h3>
-                <p className="text-sm text-[#111827]/75 mb-5 leading-relaxed">
+                <p className="text-sm text-[#111827]/75 mb-4 leading-relaxed">
                   Inicie uma conversa imediata com a nossa equipa através de qualquer uma
                   das nossas linhas oficiais:
                 </p>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {COMPANY_INFO.phones.map((phone, idx) => (
                     <a
                       key={phone.raw}
                       href={getWhatsAppUrl(phone.raw)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between px-4 py-3.5 bg-[#071630] hover:bg-[#020B24] text-white border border-[#D6A23A]/35 hover:border-[#E9A000] rounded-[10px] transition-all duration-200"
+                      className="flex items-center justify-between px-4 py-3 bg-[#071630] hover:bg-[#020B24] text-white border border-[#D6A23A]/35 hover:border-[#E9A000] rounded-[10px] transition-all duration-200"
                     >
                       <div className="flex items-center gap-3">
                         <MessageCircle className="w-5 h-5 text-[#E9A000]" />
@@ -164,13 +164,13 @@ export function ContactPage() {
           </div>
 
           {/* Maputo Location Card */}
-          <div className="mt-12 bg-white border border-[#E8EBF0] rounded-[14px] shadow-sm overflow-hidden">
+          <div className="mt-10 bg-white border border-[#E8EBF0] rounded-[14px] shadow-sm overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-center">
-                <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-1.5">
                   Localização em Maputo
                 </p>
-                <h2 className="font-display font-bold text-2xl text-[#020B24] mb-3">
+                <h2 className="font-display font-semibold text-xl text-[#020B24] mb-2.5">
                   Visite a Nossa Sede
                 </h2>
                 <p className="text-sm text-[#111827]/80 leading-relaxed mb-6">

@@ -17,22 +17,22 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-[#020B24] text-white pt-32 lg:pt-40 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
           <button
             type="button"
             onClick={() => navigate('/portfolio')}
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#D6A23A] hover:text-white transition-colors mb-6 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#D6A23A] hover:text-white transition-colors mb-5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar ao Portfólio</span>
           </button>
 
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-3">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold tracking-widest uppercase text-[#E9A000] mb-2">
               Caso de Estudo · {project.filterCategories.join(' / ')}
             </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-5">
+            <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-white mb-4">
               {project.clientName}
             </h1>
             <p className="text-sm font-medium text-[#D6A23A]">
@@ -44,12 +44,12 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
       </section>
 
       {/* Case Content */}
-      <section className="bg-white text-[#111827] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-7 space-y-10">
+      <section className="bg-white text-[#111827] py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <div className="lg:col-span-7 space-y-8">
               <div>
-                <h2 className="font-display font-bold text-2xl text-[#020B24] mb-4">
+                <h2 className="font-display font-semibold text-xl sm:text-2xl text-[#020B24] mb-3">
                   Descrição do Projecto
                 </h2>
                 <p className="text-base text-[#111827]/80 leading-relaxed">
@@ -132,19 +132,19 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
       </section>
 
       {/* Other Cases */}
-      <section className="bg-[#F3F4F6] py-16 border-t border-[#E8EBF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display font-bold text-xl text-[#020B24] mb-6">
+      <section className="bg-[#F3F4F6] py-12 border-t border-[#E8EBF0]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display font-semibold text-lg sm:text-xl text-[#020B24] mb-5">
             Outros Projectos do Portfólio
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {otherProjects.map((other) => (
               <article
                 key={other.slug}
-                className="bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-6 rounded-[16px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                className="bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 rounded-[14px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="font-display font-bold text-lg text-[#020B24] mb-1.5">
+                  <h3 className="font-display font-bold text-base text-[#020B24] mb-1.5">
                     {other.clientName}
                   </h3>
                   <p className="text-xs font-medium text-[#D6A23A] mb-3">

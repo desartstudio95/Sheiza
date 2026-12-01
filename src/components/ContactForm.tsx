@@ -140,22 +140,22 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   const inputBase =
-    'w-full px-4 py-3 bg-[#F3F4F6] border text-[#111827] text-sm rounded-[10px] transition-colors focus:outline-none focus:bg-white focus:border-[#020B24]';
+    'w-full px-3.5 py-2.5 bg-[#F3F4F6] border text-[#111827] text-sm rounded-[9px] transition-colors focus:outline-none focus:bg-white focus:border-[#020B24]';
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#E8EBF0] p-6 sm:p-8 lg:p-10 rounded-[12px] shadow-sm"
+      className="bg-white border border-[#E8EBF0] p-5 sm:p-7 rounded-[12px] shadow-sm"
     >
-      <div className="mb-8">
-        <p className="text-xs font-semibold tracking-wider uppercase text-[#D6A23A] mb-2">
+      <div className="mb-6">
+        <p className="text-xs font-semibold tracking-wider uppercase text-[#D6A23A] mb-1.5">
           Formulário de Contacto Corporativo
         </p>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#020B24] tracking-tight">
+        <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#020B24] tracking-tight">
           Solicite uma Proposta ou Reunião
         </h2>
-        <p className="text-sm text-[#111827]/70 mt-2">
+        <p className="text-sm text-[#111827]/70 mt-1.5">
           Preencha os seus dados para que a equipa da Sheiza Servers analise as
           necessidades da sua organização.
         </p>
