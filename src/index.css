@@ -8,7 +8,7 @@
   --color-navy-deep: #0B1933;
   --color-gold-accent: #E9A000;
   --color-gold-premium: #D6A23A;
-  --color-gray-light: #F3F4F6;
+  --color-gray-light: #F5F6F8;
   --color-gray-soft: #E8EBF0;
   --color-ink-dark: #111827;
 }
@@ -21,11 +21,17 @@
     color: #111827;
     background-color: #020B24;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E9A000;
+    outline-offset: 2px;
   }
 }
 

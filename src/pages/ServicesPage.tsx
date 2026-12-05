@@ -1,19 +1,28 @@
 import { ArrowRight, Check } from 'lucide-react';
+import { CorporateImage } from '../components/CorporateImage';
 import { CurvedSeparator } from '../components/CurvedSeparator';
 import { Reveal } from '../components/Reveal';
 import { ServiceIcon } from '../components/ServiceIcon';
+import { CORPORATE_IMAGES } from '../data/company';
 import { CORPORATE_SERVICES } from '../data/services';
 import { useRouter } from '../router/RouterContext';
 
 export function ServicesPage() {
   const { navigate } = useRouter();
 
+  const scrollToService = (slug: string) => {
+    const el = document.getElementById(slug);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div>
       {/* Hero */}
       <section className="bg-[#020B24] text-white pt-24 sm:pt-28 lg:pt-30 pb-4">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl mb-7">
             <div className="w-14 h-0.5 bg-[#E9A000] mb-4" />
             <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
               Soluções Empresariais Integradas
@@ -26,38 +35,57 @@ export function ServicesPage() {
               auditoria, mentoria comercial e organização administrativa.
             </p>
           </div>
+
+          {/* Quick-Jump Service Directory */}
+          <div
+            aria-label="Índice rápido de serviços"
+            className="flex flex-wrap gap-2 pt-2"
+          >
+            {CORPORATE_SERVICES.map((service) => (
+              <button
+                key={service.slug}
+                type="button"
+                onClick={() => scrollToService(service.slug)}
+                className="px-3.5 py-2 bg-[#071630] hover:bg-[#0B1933] border border-[#D6A23A]/30 hover:border-[#E9A000] text-xs font-medium text-white/90 hover:text-[#E9A000] rounded-[8px] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span className="font-mono text-[#D6A23A] mr-1.5">{service.index}</span>
+                {service.title}
+              </button>
+            ))}
+          </div>
         </div>
         <CurvedSeparator fillColor="#FFFFFF" />
       </section>
 
-      {/* Detailed Service Sections with subtle alternating visual treatments */}
+      {/* Detailed Service Sections with varied visual treatments */}
       <section className="bg-white py-10 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-12">
           {CORPORATE_SERVICES.map((service, idx) => {
             const isDarkBlock = idx % 2 === 1;
+            const hasFeaturedPhoto = idx === 0 || idx === 3;
 
             return (
               <Reveal key={service.slug}>
                 <article
                   id={service.slug}
-                  className={`p-6 sm:p-8 lg:p-9 border rounded-[14px] transition-all duration-200 ${
+                  className={`scroll-mt-24 p-6 sm:p-8 lg:p-9 border rounded-[16px] transition-all duration-200 ${
                     isDarkBlock
-                      ? 'bg-[#020B24] text-white border-[#D6A23A]/35 shadow-xl shadow-black/20'
-                      : 'bg-[#F3F4F6] text-[#111827] border-[#E8EBF0] shadow-sm'
+                      ? 'bg-[#020B24] text-white border-[#D6A23A]/40 shadow-xl shadow-black/20'
+                      : 'bg-[#F5F6F8] text-[#111827] border-[#E8EBF0] shadow-sm'
                   }`}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                     {/* Left Overview */}
                     <div className="lg:col-span-5">
                       <div className="flex items-center gap-4 mb-5">
                         <div
-                          className={`w-12 h-12 flex items-center justify-center border rounded-[10px] ${
+                          className={`w-11 h-11 flex items-center justify-center border rounded-[10px] ${
                             isDarkBlock
                               ? 'bg-[#071630] border-[#D6A23A]/45 text-[#E9A000]'
                               : 'bg-[#020B24] border-[#020B24] text-[#E9A000]'
                           }`}
                         >
-                          <ServiceIcon iconKey={service.iconKey} className="w-6 h-6" />
+                          <ServiceIcon iconKey={service.iconKey} className="w-5 h-5" />
                         </div>
                         <span className="text-xs font-mono tabular-nums font-semibold text-[#D6A23A]">
                           ÁREA {service.index}
@@ -79,6 +107,20 @@ export function ServicesPage() {
                       >
                         {service.fullIntro}
                       </p>
+
+                      {hasFeaturedPhoto && (
+                        <div
+                          className={`mb-6 overflow-hidden rounded-[12px] border ${
+                            isDarkBlock ? 'border-[#D6A23A]/30' : 'border-[#E8EBF0]'
+                          }`}
+                        >
+                          <CorporateImage
+                            src={CORPORATE_IMAGES[service.imageKey]}
+                            alt={service.title}
+                            className="w-full h-40 object-cover"
+                          />
+                        </div>
+                      )}
 
                       <div className="flex flex-wrap gap-3">
                         <button
@@ -110,7 +152,7 @@ export function ServicesPage() {
                     {/* Right Scope List */}
                     <div className="lg:col-span-7">
                       <div
-                        className={`p-6 sm:p-8 border rounded-[12px] ${
+                        className={`p-6 sm:p-7 border rounded-[14px] ${
                           isDarkBlock
                             ? 'bg-[#071630] border-white/10'
                             : 'bg-white border-[#E8EBF0]'

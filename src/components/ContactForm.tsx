@@ -140,13 +140,13 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   const inputBase =
-    'w-full px-3.5 py-2.5 bg-[#F3F4F6] border text-[#111827] text-sm rounded-[9px] transition-colors focus:outline-none focus:bg-white focus:border-[#020B24]';
+    'w-full px-3.5 py-2.5 bg-[#F5F6F8] border text-[#111827] text-sm rounded-[10px] transition-colors focus:outline-none focus:bg-white focus:border-[#020B24]';
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#E8EBF0] p-5 sm:p-7 rounded-[12px] shadow-sm"
+      className="bg-white border border-[#E8EBF0] p-5 sm:p-7 rounded-[14px] shadow-sm"
     >
       <div className="mb-6">
         <p className="text-xs font-semibold tracking-wider uppercase text-[#D6A23A] mb-1.5">
