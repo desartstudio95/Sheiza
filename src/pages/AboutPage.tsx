@@ -43,7 +43,7 @@ export function AboutPage() {
                 <h2 className="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-[#020B24] mb-4 [text-wrap:balance]">
                   Soluções Integradas Para Todo o Ciclo Empresarial
                 </h2>
-                <div className="space-y-4 text-sm sm:text-base text-[#111827]/80 leading-relaxed mb-8">
+                <div className="space-y-4 text-base text-[#111827]/80 leading-relaxed mb-8">
                   <p>
                     A Sheiza Servers S.U. Lda posiciona-se como parceira estratégica de
                     empresas e empreendedores que procuram estruturar os seus negócios de
@@ -57,7 +57,7 @@ export function AboutPage() {
                 </div>
 
                 {/* Official Company Profile Box */}
-                <div className="bg-[#F5F6F8] border border-[#E8EBF0] p-6 sm:p-7 rounded-[14px] shadow-sm">
+                <div className="bg-[#F3F4F6] border border-[#E8EBF0] p-6 sm:p-8 rounded-[14px] shadow-sm">
                   <div className="flex items-center gap-3 mb-5">
                     <Building2 className="w-5 h-5 text-[#E9A000]" />
                     <h3 className="font-semibold text-xs uppercase tracking-widest text-[#020B24]">
@@ -104,8 +104,8 @@ export function AboutPage() {
 
             <div className="lg:col-span-5 flex">
               <Reveal variant="slide-right" delay={0.08} className="w-full">
-                <div className="h-full min-h-[300px] border border-[#E8EBF0] p-1.5 bg-[#F5F6F8] rounded-[16px] shadow-sm">
-                  <ParallaxMediaFrame className="w-full h-full rounded-[12px]">
+                <div className="h-full min-h-[320px] border border-[#E8EBF0] p-2 bg-[#F3F4F6] rounded-[14px] shadow-sm">
+                  <ParallaxMediaFrame className="w-full h-full rounded-[10px]">
                     <CorporateImage
                       src={CORPORATE_IMAGES.aboutConsultation}
                       alt="Reunião de consultoria estratégica da Sheiza Servers"
@@ -124,8 +124,8 @@ export function AboutPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Reveal>
-              <div className="h-full p-6 sm:p-8 bg-[#071630] border border-[#D6A23A]/35 hover:border-[#E9A000]/75 rounded-[16px] shadow-lg shadow-black/25 transition-all duration-200">
-                <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] border border-[#D6A23A]/45 text-[#E9A000] rounded-[10px] mb-4">
+              <div className="h-full p-6 sm:p-8 bg-[#071630] border border-[#D6A23A]/30 hover:border-[#E9A000]/70 rounded-[14px] shadow-lg shadow-black/25 transition-all duration-200">
+                <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] border border-[#D6A23A]/45 text-[#E9A000] rounded-[9px] mb-4">
                   <Compass className="w-5 h-5" />
                 </div>
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-1.5">
@@ -141,8 +141,8 @@ export function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="h-full p-6 sm:p-8 bg-[#071630] border border-[#D6A23A]/35 hover:border-[#E9A000]/75 rounded-[16px] shadow-lg shadow-black/25 transition-all duration-200">
-                <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] border border-[#D6A23A]/45 text-[#E9A000] rounded-[10px] mb-4">
+              <div className="h-full p-6 sm:p-8 bg-[#071630] border border-[#D6A23A]/30 hover:border-[#E9A000]/70 rounded-[14px] shadow-lg shadow-black/25 transition-all duration-200">
+                <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] border border-[#D6A23A]/45 text-[#E9A000] rounded-[9px] mb-4">
                   <Eye className="w-5 h-5" />
                 </div>
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-1.5">
@@ -161,7 +161,7 @@ export function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="bg-[#F5F6F8] text-[#111827] py-14 lg:py-16">
+      <section className="bg-[#F3F4F6] text-[#111827] py-14 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-xl mb-10">
@@ -177,7 +177,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {CORE_VALUES.map((val, idx) => (
               <Reveal key={val.title} delay={idx * 0.04}>
-                <div className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 rounded-[14px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                <div className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-6 rounded-[14px] shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <ShieldCheck className="w-5 h-5 text-[#E9A000]" />
@@ -185,7 +185,7 @@ export function AboutPage() {
                         0{idx + 1}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-base text-[#020B24] mb-2">
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-[#020B24] mb-2">
                       {val.title}
                     </h3>
                     <p className="text-sm text-[#111827]/75 leading-relaxed">
@@ -202,7 +202,7 @@ export function AboutPage() {
       {/* Team Visual + CTA */}
       <section className="bg-white py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#020B24] text-white grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-[16px] overflow-hidden border border-[#D6A23A]/35 shadow-xl shadow-black/15">
+          <div className="bg-[#020B24] text-white grid grid-cols-1 lg:grid-cols-12 items-stretch rounded-[14px] overflow-hidden border border-[#D6A23A]/30 shadow-xl shadow-black/15">
             <div className="lg:col-span-6 min-h-[240px]">
               <CorporateImage
                 src={CORPORATE_IMAGES.corporateTeam}

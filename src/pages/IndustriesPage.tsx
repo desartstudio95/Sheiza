@@ -3,16 +3,10 @@ import { CurvedSeparator } from '../components/CurvedSeparator';
 import { Reveal } from '../components/Reveal';
 import { IndustryIcon } from '../components/ServiceIcon';
 import { INDUSTRIES } from '../data/industries';
-import { CORPORATE_SERVICES } from '../data/services';
 import { useRouter } from '../router/RouterContext';
 
 export function IndustriesPage() {
   const { navigate } = useRouter();
-
-  const findServiceRoute = (serviceTitle: string) =>
-    CORPORATE_SERVICES.find(
-      (s) => s.title.toLowerCase() === serviceTitle.toLowerCase()
-    )?.route || '/servicos';
 
   return (
     <div>
@@ -43,10 +37,10 @@ export function IndustriesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {INDUSTRIES.map((industry, idx) => (
               <Reveal key={industry.id} delay={idx * 0.04}>
-                <article className="h-full p-5 sm:p-6 bg-[#F5F6F8] border border-[#E8EBF0] hover:border-[#D6A23A] rounded-[16px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
+                <article className="h-full p-5 sm:p-6 bg-[#F3F4F6] border border-[#E8EBF0] hover:border-[#D6A23A] rounded-[14px] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3.5 mb-4">
-                      <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[10px] shrink-0">
+                      <div className="w-10 h-10 flex items-center justify-center bg-[#020B24] text-[#E9A000] rounded-[9px] shrink-0">
                         <IndustryIcon iconKey={industry.iconKey} className="w-5 h-5" />
                       </div>
                       <h2 className="font-display font-bold text-lg text-[#020B24]">
@@ -60,35 +54,13 @@ export function IndustriesPage() {
                   </div>
 
                   <div className="pt-4 border-t border-[#E8EBF0] flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#D6A23A]">
-                      {industry.relevantServices.map((srv, sIdx) => (
-                        <span key={srv} className="inline-flex items-center gap-2">
-                          <a
-                            href={findServiceRoute(srv)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              navigate(findServiceRoute(srv));
-                            }}
-                            className="hover:text-[#020B24] underline decoration-[#D6A23A]/40 underline-offset-2 transition-colors"
-                          >
-                            {srv}
-                          </a>
-                          {sIdx < industry.relevantServices.length - 1 && (
-                            <span className="text-[#111827]/30">·</span>
-                          )}
-                        </span>
-                      ))}
-                    </div>
+                    <span className="text-xs font-medium text-[#D6A23A]">
+                      {industry.relevantServices.join(' · ')}
+                    </span>
                     <button
                       type="button"
-                      onClick={() =>
-                        navigate(
-                          `/contactos?servico=${encodeURIComponent(
-                            industry.relevantServices[0] || 'Consultoria Empresarial'
-                          )}`
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#020B24] hover:text-[#E9A000] transition-colors cursor-pointer shrink-0"
+                      onClick={() => navigate('/contactos')}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#020B24] hover:text-[#E9A000] transition-colors cursor-pointer"
                     >
                       <span>Consultar</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#E9A000]" />
