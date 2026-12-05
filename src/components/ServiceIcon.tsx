@@ -3,6 +3,7 @@ import {
   Briefcase,
   Building2,
   Calculator,
+  Compass,
   Cpu,
   FileCheck2,
   FolderKanban,
@@ -78,7 +79,7 @@ export function ValueIcon({
   iconKey,
   className = 'w-7 h-7',
 }: {
-  iconKey: 'target' | 'shield' | 'lightbulb' | 'award';
+  iconKey: 'target' | 'shield' | 'lightbulb' | 'resilience' | 'award';
   className?: string;
 }) {
   switch (iconKey) {
@@ -88,6 +89,8 @@ export function ValueIcon({
       return <ShieldCheck className={className} strokeWidth={1.6} aria-hidden="true" />;
     case 'lightbulb':
       return <Lightbulb className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case 'resilience':
+      return <Compass className={className} strokeWidth={1.6} aria-hidden="true" />;
     case 'award':
       return <Award className={className} strokeWidth={1.6} aria-hidden="true" />;
   }

@@ -42,10 +42,10 @@ export function HomePage() {
     damping: 28,
     mass: 0.35,
   });
-  const heroMediaY = useTransform(smoothHero, [0, 1], [0, 72]);
-  const heroMediaScale = useTransform(smoothHero, [0, 1], [1, 1.08]);
-  const heroTextY = useTransform(smoothHero, [0, 1], [0, -38]);
-  const heroTextOpacity = useTransform(smoothHero, [0, 0.85], [1, 0.25]);
+  const heroMediaY = useTransform(smoothHero, [0, 1], [0, 56]);
+  const heroMediaScale = useTransform(smoothHero, [0, 1], [1, 1.06]);
+  const heroTextY = useTransform(smoothHero, [0, 1], [0, -28]);
+  const heroPhotoY = useTransform(smoothHero, [0, 1], [0, 28]);
 
   const { scrollYProgress: ctaProgress } = useScroll({
     target: ctaRef,
@@ -56,8 +56,8 @@ export function HomePage() {
     damping: 26,
     mass: 0.35,
   });
-  const ctaBgY = useTransform(smoothCta, [0, 1], [-36, 36]);
-  const ctaBgScale = useTransform(smoothCta, [0, 0.5, 1], [1.1, 1.03, 1.08]);
+  const ctaBgY = useTransform(smoothCta, [0, 1], [-32, 32]);
+  const ctaBgScale = useTransform(smoothCta, [0, 0.5, 1], [1.08, 1.02, 1.06]);
 
   return (
     <div>
@@ -66,7 +66,7 @@ export function HomePage() {
         ref={heroRef}
         className="relative bg-[#020B24] text-white pt-20 sm:pt-24 lg:pt-28 overflow-hidden"
       >
-        {/* Background Video Layer with Bi-Directional Depth */}
+        {/* Subtle Ambient Motion Backdrop */}
         <motion.div
           aria-hidden="true"
           style={
@@ -80,7 +80,7 @@ export function HomePage() {
             <img
               src={CORPORATE_IMAGES.heroExecutives}
               alt=""
-              className="w-full h-full object-cover object-center opacity-50"
+              className="w-full h-full object-cover object-center opacity-20"
             />
           ) : (
             <video
@@ -89,7 +89,7 @@ export function HomePage() {
               loop
               playsInline
               poster={CORPORATE_IMAGES.heroExecutives}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center opacity-25"
             >
               <source
                 src="/assets/aistudio/Motion_e3d4b218_b0d36bd1.mp4"
@@ -97,62 +97,81 @@ export function HomePage() {
               />
             </video>
           )}
-          {/* Measured dark navy contrast scrim for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#020B24]/95 via-[#020B24]/75 to-[#020B24]/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020B24]/80 via-transparent to-[#020B24]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#020B24] via-[#020B24]/92 to-[#071630]/85" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#020B24] via-transparent to-[#020B24]/70" />
         </motion.div>
 
-        <motion.div
-          style={
-            shouldReduceMotion
-              ? undefined
-              : { y: heroTextY, opacity: heroTextOpacity }
-          }
-          className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 lg:pt-8 lg:pb-16 will-change-transform"
-        >
-          <div className="max-w-2xl">
-            <div className="w-16 h-0.5 bg-[#E9A000] mb-4 animate-gold-line" />
-            <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-3">
-              Sheiza Servers S.U. Lda · Maputo, Moçambique
-            </p>
-            <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.55rem] leading-[1.15] text-white [text-wrap:balance] mb-4">
-              Transformamos Desafios Empresariais em Oportunidades de Crescimento.
-            </h1>
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-6">
-              Consultoria empresarial e soluções integradas em Recursos Humanos,
-              Contabilidade, Auditoria e Gestão. Apoiamos empresas a crescer com
-              organização, eficiência e confiança.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 mb-7">
-              <button
-                type="button"
-                onClick={() => navigate('/contactos')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-xs tracking-wider uppercase rounded-[9px] shadow-md shadow-black/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>Solicitar Consultoria</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/servicos')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#020B24]/55 backdrop-blur-sm border border-[#D6A23A]/65 hover:border-[#E9A000] text-white hover:text-[#E9A000] font-semibold text-xs tracking-wider uppercase rounded-[9px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>Explorar Serviços</span>
-              </button>
-            </div>
-
-            <div className="pt-4 border-t border-white/15">
-              <p className="text-xs text-white/80 leading-relaxed">
-                Consultoria Empresarial <span className="text-[#E9A000] mx-1.5">·</span>{' '}
-                Legalização de Empresas <span className="text-[#E9A000] mx-1.5">·</span>{' '}
-                Recursos Humanos <span className="text-[#E9A000] mx-1.5">·</span>{' '}
-                Contabilidade <span className="text-[#E9A000] mx-1.5">·</span>{' '}
-                Auditoria
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 lg:pt-8 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Column: Headline, Description, Actions */}
+            <motion.div
+              style={shouldReduceMotion ? undefined : { y: heroTextY }}
+              className="lg:col-span-7 will-change-transform"
+            >
+              <div className="w-14 h-0.5 bg-[#E9A000] mb-4 animate-gold-line" />
+              <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D6A23A] mb-3">
+                Sheiza Servers S.U. Lda · Maputo, Moçambique
               </p>
-            </div>
+              <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.45rem] leading-[1.15] text-white [text-wrap:balance] mb-4">
+                Transformamos Desafios Empresariais em Oportunidades de Crescimento.
+              </h1>
+              <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-6">
+                Consultoria empresarial e soluções integradas em Recursos Humanos,
+                Contabilidade, Auditoria e Gestão. Apoiamos empresas a crescer com
+                organização, eficiência e confiança.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 mb-7">
+                <button
+                  type="button"
+                  onClick={() => navigate('/contactos')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#E9A000] hover:bg-[#D6A23A] text-[#020B24] font-semibold text-xs tracking-wider uppercase rounded-[9px] shadow-md shadow-black/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>Solicitar Consultoria</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/servicos')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#071630]/80 backdrop-blur-sm border border-[#D6A23A]/60 hover:border-[#E9A000] text-white hover:text-[#E9A000] font-semibold text-xs tracking-wider uppercase rounded-[9px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>Explorar Serviços</span>
+                </button>
+              </div>
+
+              <div className="pt-4 border-t border-white/15">
+                <p className="text-xs text-white/75 leading-relaxed">
+                  Consultoria Empresarial <span className="text-[#E9A000] mx-1.5">·</span>{' '}
+                  Legalização de Empresas <span className="text-[#E9A000] mx-1.5">·</span>{' '}
+                  Recursos Humanos <span className="text-[#E9A000] mx-1.5">·</span>{' '}
+                  Contabilidade <span className="text-[#E9A000] mx-1.5">·</span>{' '}
+                  Auditoria
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Right Column: Corporate Executive Photography */}
+            <motion.div
+              style={shouldReduceMotion ? undefined : { y: heroPhotoY }}
+              className="lg:col-span-5 will-change-transform"
+            >
+              <div className="relative p-1.5 bg-[#071630] border border-[#D6A23A]/45 rounded-[16px] shadow-2xl shadow-black/45">
+                <div className="overflow-hidden rounded-[12px]">
+                  <CorporateImage
+                    src={CORPORATE_IMAGES.heroExecutives}
+                    alt="Executivos e consultores empresariais em ambiente corporativo moderno"
+                    priority
+                    className="w-full h-[220px] sm:h-[270px] lg:h-[360px] object-cover object-top"
+                  />
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 -right-2 w-12 h-12 border-b-2 border-r-2 border-[#E9A000]/75 rounded-br-[14px]"
+                />
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
 
         <CurvedSeparator fillColor="#FFFFFF" className="relative z-10" />
       </section>
@@ -163,8 +182,8 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex">
               <Reveal variant="slide-left" className="w-full">
-                <div className="relative h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] border border-[#E8EBF0] p-1.5 bg-[#F3F4F6] rounded-[14px] shadow-sm">
-                  <ParallaxMediaFrame className="w-full h-full rounded-[10px]">
+                <div className="relative h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] border border-[#E8EBF0] p-1.5 bg-[#F5F6F8] rounded-[16px] shadow-sm">
+                  <ParallaxMediaFrame className="w-full h-full rounded-[12px]">
                     <CorporateImage
                       src={CORPORATE_IMAGES.aboutConsultation}
                       alt="Consultores empresariais em sessão de trabalho com cliente em escritório corporativo"
@@ -215,17 +234,27 @@ export function HomePage() {
       <section className="bg-[#020B24] text-white py-14 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-2xl mb-10">
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-2">
-                As Nossas Soluções
-              </p>
-              <h2 className="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-white leading-tight [text-wrap:balance] mb-3">
-                Serviços Integrados Para Fortalecer a Sua Empresa.
-              </h2>
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Oferecemos soluções empresariais que acompanham diferentes fases do
-                desenvolvimento do seu negócio.
-              </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-2">
+                  As Nossas Soluções
+                </p>
+                <h2 className="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-white leading-tight [text-wrap:balance] mb-3">
+                  Serviços Integrados Para Fortalecer a Sua Empresa.
+                </h2>
+                <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                  Oferecemos soluções empresariais que acompanham diferentes fases do
+                  desenvolvimento do seu negócio.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/servicos')}
+                className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#E9A000] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Ver Todos os Serviços</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </Reveal>
 
@@ -244,9 +273,9 @@ export function HomePage() {
                   className={spanClass}
                 >
                   <article
-                    className={`h-full flex flex-col justify-between p-5 sm:p-6 border transition-all duration-200 rounded-[14px] shadow-lg shadow-black/25 hover:shadow-xl hover:shadow-black/35 hover:-translate-y-0.5 ${
+                    className={`h-full flex flex-col justify-between p-5 sm:p-6 border transition-all duration-200 rounded-[15px] shadow-lg shadow-black/25 hover:shadow-xl hover:shadow-black/35 hover:-translate-y-0.5 ${
                       isHighlighted
-                        ? 'bg-[#0B1933] border-[#E9A000]/60 hover:border-[#E9A000]'
+                        ? 'bg-[#0B1933] border-[#D6A23A]/60 hover:border-[#E9A000]'
                         : 'bg-[#071630] border-[#D6A23A]/30 hover:border-[#E9A000]'
                     }`}
                   >
@@ -289,11 +318,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 04 — WHY CHOOSE SHEIZA SERVERS? */}
+      {/* SECTION 04 — WHY CHOOSE SHEIZA SERVERS? (5 OFFICIAL CORE VALUES) */}
       <section className="bg-[#071630] text-white pt-12 pb-4 lg:pt-16 lg:pb-6 border-t border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-xl mx-auto mb-10">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
+                Valores que nos Orientam
+              </p>
               <h2 className="font-display font-semibold text-xl sm:text-2xl lg:text-3xl text-white [text-wrap:balance]">
                 Porque Escolher a Sheiza Servers?
               </h2>
@@ -301,10 +333,10 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 pb-8">
             {WHY_CHOOSE_ITEMS.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 0.05}>
-                <div className="h-full pt-5 border-t border-[#D6A23A]/40">
+                <div className="h-full pt-5 border-t border-[#D6A23A]/45">
                   <div className="text-[#E9A000] mb-3.5">
                     <ValueIcon iconKey={item.iconKey} className="w-6 h-6" />
                   </div>
@@ -329,8 +361,8 @@ export function HomePage() {
             {/* Left Image + Floating Gold Icon */}
             <div className="lg:col-span-5">
               <Reveal variant="slide-left">
-                <div className="relative border border-[#D6A23A]/35 p-1.5 bg-[#071630] rounded-[14px] shadow-xl shadow-black/30">
-                  <ParallaxMediaFrame className="w-full h-[260px] sm:h-[300px] lg:h-[350px] rounded-[10px]">
+                <div className="relative border border-[#D6A23A]/35 p-1.5 bg-[#071630] rounded-[16px] shadow-xl shadow-black/30">
+                  <ParallaxMediaFrame className="w-full h-[260px] sm:h-[300px] lg:h-[350px] rounded-[12px]">
                     <CorporateImage
                       src={CORPORATE_IMAGES.hrRecruitment}
                       alt="Entrevista de recrutamento e selecção conduzida por especialistas em Recursos Humanos"
@@ -368,7 +400,7 @@ export function HomePage() {
                   {RECRUITMENT_STAGES.map((stage) => (
                     <div
                       key={stage.step}
-                      className="p-4 bg-[#071630] border border-[#D6A23A]/30 hover:border-[#E9A000]/70 rounded-[12px] shadow-md shadow-black/20 transition-all duration-200"
+                      className="p-4 bg-[#071630] border border-[#D6A23A]/30 hover:border-[#E9A000]/70 rounded-[14px] shadow-md shadow-black/20 transition-all duration-200"
                     >
                       <span className="block text-xs font-mono tabular-nums font-bold text-[#E9A000] mb-1.5">
                         {stage.step}
@@ -440,7 +472,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 07 — CLIENT PORTFOLIO */}
-      <section className="bg-[#F3F4F6] text-[#111827] py-14 lg:py-18 border-y border-[#E8EBF0]">
+      <section className="bg-[#F5F6F8] text-[#111827] py-14 lg:py-18 border-y border-[#E8EBF0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -470,7 +502,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {PORTFOLIO_PROJECTS.map((project, idx) => (
               <Reveal key={project.slug} variant="unfold" delay={idx * 0.04}>
-                <article className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 flex flex-col justify-between transition-all duration-200 rounded-[14px] shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                <article className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 flex flex-col justify-between transition-all duration-200 rounded-[16px] shadow-sm hover:shadow-md hover:-translate-y-0.5">
                   <div>
                     <h3 className="font-display font-bold text-base text-[#020B24] tracking-tight mb-1.5">
                       {project.clientName}
@@ -537,7 +569,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => navigate('/sectores-de-actuacao')}
-                  className="w-full h-full text-left p-4 sm:p-5 bg-[#020B24]/75 hover:bg-[#071630] border border-white/10 hover:border-[#E9A000]/60 transition-all duration-200 rounded-[12px] shadow-md shadow-black/20 hover:-translate-y-0.5 flex items-center gap-3.5 cursor-pointer"
+                  className="w-full h-full text-left p-4 sm:p-5 bg-[#020B24]/75 hover:bg-[#071630] border border-white/10 hover:border-[#E9A000]/60 transition-all duration-200 rounded-[14px] shadow-md shadow-black/20 hover:-translate-y-0.5 flex items-center gap-3.5 cursor-pointer"
                 >
                   <div className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#D6A23A]/40 text-[#E9A000] rounded-[9px]">
                     <IndustryIcon iconKey={industry.iconKey} className="w-4 h-4" />
@@ -603,8 +635,8 @@ export function HomePage() {
 
             <div className="lg:col-span-6 flex">
               <Reveal variant="slide-right" delay={0.08} className="w-full">
-                <div className="h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] border border-[#E8EBF0] p-1.5 bg-[#F3F4F6] rounded-[14px] shadow-sm">
-                  <ParallaxMediaFrame className="w-full h-full rounded-[10px]">
+                <div className="h-full min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] border border-[#E8EBF0] p-1.5 bg-[#F5F6F8] rounded-[16px] shadow-sm">
+                  <ParallaxMediaFrame className="w-full h-full rounded-[12px]">
                     <CorporateImage
                       src={CORPORATE_IMAGES.financeAudit}
                       alt="Especialistas em contabilidade e auditoria analisando relatórios financeiros"
@@ -663,7 +695,7 @@ export function HomePage() {
                 onClick={() => navigate('/contactos')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/35 hover:border-[#E9A000] text-white hover:text-[#E9A000] font-semibold text-xs tracking-wider uppercase rounded-[9px] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
-                <span>Entrar em Contacto</span>
+                <span>Fale Connosco</span>
               </button>
             </div>
           </Reveal>
