@@ -73,7 +73,7 @@ export function Navbar() {
       } ${
         scrolled || mobileOpen
           ? 'bg-[#020B24]/95 backdrop-blur-md border-b border-[#D6A23A]/20 shadow-lg shadow-black/20'
-          : 'bg-transparent border-b border-transparent'
+          : 'bg-[#020B24] border-b border-[#D6A23A]/15'
       }`}
     >
       {/* Hairline Gold Bi-Directional Reading Progress Thread */}

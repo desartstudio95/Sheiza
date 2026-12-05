@@ -45,6 +45,18 @@ const RATE_LIMIT_MAX = 8;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Prune expired entries periodically to prevent unbounded growth
+  if (rateLimitStore.size > 500) {
+    for (const [key, times] of rateLimitStore.entries()) {
+      const valid = times.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (valid.length === 0) {
+        rateLimitStore.delete(key);
+      } else {
+        rateLimitStore.set(key, valid);
+      }
+    }
+  }
+
   const timestamps = (rateLimitStore.get(ip) ?? []).filter(
     (ts) => now - ts < RATE_LIMIT_WINDOW_MS
   );
@@ -64,30 +76,43 @@ function sanitizeString(value: unknown, maxLen: number): string {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-async function persistInquiry(inquiry: StoredInquiry): Promise<void> {
-  const dataDir = path.resolve(__dirname, 'data');
-  const filePath = path.join(dataDir, 'inquiries.json');
-  await fs.mkdir(dataDir, { recursive: true });
+let writeQueue: Promise<void> = Promise.resolve();
 
-  let existing: StoredInquiry[] = [];
-  try {
-    const raw = await fs.readFile(filePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      existing = parsed;
+function persistInquiry(inquiry: StoredInquiry): Promise<void> {
+  const nextWrite = writeQueue.then(async () => {
+    const dataDir = path.resolve(__dirname, 'data');
+    const filePath = path.join(dataDir, 'inquiries.json');
+    await fs.mkdir(dataDir, { recursive: true });
+
+    let existing: StoredInquiry[] = [];
+    try {
+      const raw = await fs.readFile(filePath, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        existing = parsed;
+      }
+    } catch {
+      existing = [];
     }
-  } catch {
-    existing = [];
-  }
 
-  existing.push(inquiry);
-  await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
+    existing.push(inquiry);
+    await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
+  });
+
+  writeQueue = nextWrite.catch(() => undefined);
+  return nextWrite;
 }
 
 async function startServer() {
   const app = express();
   const port = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
 
   app.use(express.json({ limit: '64kb' }));
 
