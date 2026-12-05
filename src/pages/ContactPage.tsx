@@ -50,16 +50,16 @@ export function ContactPage() {
             </p>
           </div>
         </div>
-        <CurvedSeparator fillColor="#F5F6F8" />
+        <CurvedSeparator fillColor="#F3F4F6" />
       </section>
 
       {/* Main Contact Grid */}
-      <section className="bg-[#F5F6F8] text-[#111827] py-10 lg:py-16">
+      <section className="bg-[#F3F4F6] text-[#111827] py-10 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Info & Direct Channels */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="bg-[#020B24] text-white p-6 sm:p-7 border border-[#D6A23A]/40 rounded-[16px] shadow-lg shadow-black/20">
+              <div className="bg-[#020B24] text-white p-6 sm:p-7 border border-[#D6A23A]/35 rounded-[14px] shadow-lg shadow-black/20">
                 <div className="flex items-center gap-3 mb-6">
                   <Building2 className="w-5 h-5 text-[#E9A000]" />
                   <h2 className="font-display font-bold text-lg tracking-tight">

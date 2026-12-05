@@ -39,45 +39,38 @@ export function PortfolioPage() {
             </p>
           </div>
         </div>
-        <CurvedSeparator fillColor="#F5F6F8" />
+        <CurvedSeparator fillColor="#F3F4F6" />
       </section>
 
       {/* Filter & Grid */}
-      <section className="bg-[#F5F6F8] text-[#111827] py-10 lg:py-16 min-h-[55vh]">
+      <section className="bg-[#F3F4F6] text-[#111827] py-10 lg:py-16 min-h-[55vh]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Interactive Category Filter Bar */}
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {PORTFOLIO_FILTERS.map((category) => {
-                const isSelected = activeFilter === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveFilter(category)}
-                    aria-pressed={isSelected}
-                    className={`px-3.5 py-2 text-xs font-semibold tracking-wider uppercase rounded-[8px] border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
-                      isSelected
-                        ? 'bg-[#020B24] text-[#E9A000] border-[#020B24] shadow-sm'
-                        : 'bg-white text-[#020B24]/80 border-[#E8EBF0] hover:border-[#D6A23A] hover:text-[#020B24]'
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="text-xs font-medium text-[#111827]/60 tabular-nums shrink-0">
-              A apresentar {filteredProjects.length} de {PORTFOLIO_PROJECTS.length}{' '}
-              {PORTFOLIO_PROJECTS.length === 1 ? 'projecto' : 'projectos'}
-            </p>
+          <div className="mb-8 flex flex-wrap items-center gap-2">
+            {PORTFOLIO_FILTERS.map((category) => {
+              const isSelected = activeFilter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveFilter(category)}
+                  aria-pressed={isSelected}
+                  className={`px-3.5 py-2 text-xs font-semibold tracking-wider uppercase rounded-[8px] border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    isSelected
+                      ? 'bg-[#020B24] text-[#E9A000] border-[#020B24] shadow-sm'
+                      : 'bg-white text-[#020B24]/80 border-[#E8EBF0] hover:border-[#D6A23A] hover:text-[#020B24]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.03}>
-                <article className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 rounded-[16px] shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                <article className="h-full bg-white border border-[#E8EBF0] hover:border-[#D6A23A] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 rounded-[14px] shadow-sm hover:shadow-md hover:-translate-y-0.5">
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <h2 className="font-display font-bold text-lg text-[#020B24] tracking-tight">

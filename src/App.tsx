@@ -100,9 +100,6 @@ function PageContent() {
     if (metaDesc) {
       metaDesc.setAttribute('content', description);
     }
-    document.querySelectorAll('meta[name="theme-color"]').forEach((metaTheme) => {
-      metaTheme.setAttribute('content', '#020B24');
-    });
   }, [title, description]);
 
   return (

@@ -45,18 +45,6 @@ const RATE_LIMIT_MAX = 8;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
-  // Prune expired entries periodically to prevent unbounded growth
-  if (rateLimitStore.size > 500) {
-    for (const [key, times] of rateLimitStore.entries()) {
-      const valid = times.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
-      if (valid.length === 0) {
-        rateLimitStore.delete(key);
-      } else {
-        rateLimitStore.set(key, valid);
-      }
-    }
-  }
-
   const timestamps = (rateLimitStore.get(ip) ?? []).filter(
     (ts) => now - ts < RATE_LIMIT_WINDOW_MS
   );
@@ -76,104 +64,30 @@ function sanitizeString(value: unknown, maxLen: number): string {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-let writeQueue: Promise<void> = Promise.resolve();
+async function persistInquiry(inquiry: StoredInquiry): Promise<void> {
+  const dataDir = path.resolve(__dirname, 'data');
+  const filePath = path.join(dataDir, 'inquiries.json');
+  await fs.mkdir(dataDir, { recursive: true });
 
-function persistInquiry(inquiry: StoredInquiry): Promise<void> {
-  const nextWrite = writeQueue.then(async () => {
-    const dataDir = path.resolve(__dirname, 'data');
-    const filePath = path.join(dataDir, 'inquiries.json');
-    await fs.mkdir(dataDir, { recursive: true });
-
-    let existing: StoredInquiry[] = [];
-    try {
-      const raw = await fs.readFile(filePath, 'utf-8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        existing = parsed;
-      }
-    } catch {
-      existing = [];
+  let existing: StoredInquiry[] = [];
+  try {
+    const raw = await fs.readFile(filePath, 'utf-8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      existing = parsed;
     }
-
-    existing.push(inquiry);
-    await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
-  });
-
-  writeQueue = nextWrite.catch(() => undefined);
-  return nextWrite;
-}
-
-async function dispatchExternalInquiry(inquiry: StoredInquiry): Promise<{
-  configured: boolean;
-  delivered: boolean;
-  channel?: string;
-}> {
-  const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  const webhookUrl = process.env.INQUIRY_WEBHOOK_URL?.trim();
-  const toEmail = process.env.INQUIRY_TO_EMAIL?.trim() || 'sheizaservers@gmail.com';
-  const fromEmail =
-    process.env.INQUIRY_FROM_EMAIL?.trim() || 'Sheiza Servers <onboarding@resend.dev>';
-
-  if (resendApiKey) {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: inquiry.email,
-        subject: `[Site Sheiza Servers] Nova Solicitação (${inquiry.service}) — ${inquiry.fullName}`,
-        text: [
-          `Referência: ${inquiry.id}`,
-          `Data: ${inquiry.submittedAt}`,
-          `Nome: ${inquiry.fullName}`,
-          `Empresa: ${inquiry.companyName}`,
-          `Email: ${inquiry.email}`,
-          `Telefone: ${inquiry.phone}`,
-          `Serviço Pretendido: ${inquiry.service}`,
-          '',
-          'Mensagem:',
-          inquiry.message,
-        ].join('\n'),
-      }),
-    });
-
-    if (!response.ok) {
-      const errorBody = await response.text().catch(() => '');
-      throw new Error(`Resend API error (${response.status}): ${errorBody}`);
-    }
-    return { configured: true, delivered: true, channel: 'email' };
+  } catch {
+    existing = [];
   }
 
-  if (webhookUrl) {
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(inquiry),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Webhook delivery error (${response.status})`);
-    }
-    return { configured: true, delivered: true, channel: 'webhook' };
-  }
-
-  return { configured: false, delivered: false };
+  existing.push(inquiry);
+  await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
 }
 
 async function startServer() {
   const app = express();
   const port = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
-
-  app.use((_req, res, next) => {
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    next();
-  });
 
   app.use(express.json({ limit: '64kb' }));
 
@@ -270,23 +184,7 @@ async function startServer() {
     };
 
     try {
-      const externalResult = await dispatchExternalInquiry(record);
-      let persistedLocally = false;
-
-      try {
-        await persistInquiry(record);
-        persistedLocally = true;
-      } catch (fsErr) {
-        if (!externalResult.delivered) {
-          throw fsErr;
-        }
-        console.warn('Persistência local indisponível em sistema read-only; entrega externa concluída.');
-      }
-
-      if (!externalResult.delivered && !persistedLocally) {
-        throw new Error('Nenhum canal de gravação ou envio disponível.');
-      }
-
+      await persistInquiry(record);
       res.status(201).json({
         success: true,
         referenceId,
@@ -295,11 +193,11 @@ async function startServer() {
           'A sua solicitação foi registada com sucesso. A equipa da Sheiza Servers entrará em contacto brevemente.',
       });
     } catch (err) {
-      console.error('Erro ao processar solicitação:', err);
+      console.error('Erro ao gravar solicitação:', err);
       res.status(500).json({
         success: false,
         error:
-          'Não foi possível concluir o envio neste momento. Por favor, contacte-nos directamente por telefone (+258 84 741 8418 / +258 87 846 9816) ou WhatsApp.',
+          'Ocorreu um erro interno ao processar a solicitação. Por favor, contacte-nos directamente por telefone ou WhatsApp.',
       });
     }
   });
