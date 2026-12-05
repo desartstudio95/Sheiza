@@ -1,22 +1,12 @@
-import { useState } from 'react';
-import { Globe, Mail, MapPin, Phone, Share2 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/company';
+import { ExternalLink, Globe, Mail, MapPin, MessageCircle, Phone, Share2 } from 'lucide-react';
+import { COMPANY_INFO, getWhatsAppUrl } from '../data/company';
 import { CORPORATE_SERVICES } from '../data/services';
 import { useRouter } from '../router/RouterContext';
 import { SheizaLogo } from './SheizaLogo';
 
 export function Footer() {
   const { navigate } = useRouter();
-  const [socialNotice, setSocialNotice] = useState<string | null>(null);
-
-  const handleSocialClick = (label: string, href: string) => {
-    if (href) {
-      window.open(href, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    setSocialNotice(`${label}: canal institucional disponível mediante solicitação directa.`);
-    setTimeout(() => setSocialNotice(null), 4000);
-  };
+  const verifiedSocialLinks = COMPANY_INFO.socialLinks.filter((s) => Boolean(s.href));
 
   return (
     <footer className="bg-[#020B24] text-white border-t border-[#D6A23A]/20">
@@ -35,33 +25,49 @@ export function Footer() {
               <SheizaLogo variant="dark" />
             </a>
             <p className="text-sm leading-relaxed text-white/75 max-w-sm">
-              Soluções integradas para apoiar a conformidade, eficiência e crescimento
-              sustentável das empresas.
+              Soluções integradas em Consultoria Empresarial, Recursos Humanos,
+              Contabilidade e Auditoria para apoiar a conformidade, eficiência e
+              crescimento sustentável das empresas.
             </p>
-            <div className="pt-2">
-              <p className="text-xs font-medium text-[#D6A23A] tracking-wider uppercase mb-3">
-                Canais Institucionais
+
+            <div className="pt-1 space-y-3">
+              <p className="text-xs font-medium text-[#D6A23A] tracking-wider uppercase">
+                Atendimento Directo WhatsApp
               </p>
-              <div className="flex items-center gap-3">
-                {COMPANY_INFO.socialLinks.map((social) => (
-                  <button
-                    key={social.id}
-                    type="button"
-                    onClick={() => handleSocialClick(social.label, social.href)}
-                    aria-label={social.label}
-                    title={social.label}
-                    className="w-10 h-10 flex items-center justify-center border border-white/15 hover:border-[#E9A000] text-white/75 hover:text-[#E9A000] transition-colors rounded-[9px] cursor-pointer"
+              <div className="flex flex-wrap gap-2.5">
+                {COMPANY_INFO.phones.map((phone) => (
+                  <a
+                    key={phone.raw}
+                    href={getWhatsAppUrl(phone.raw)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-2 bg-[#071630] border border-[#D6A23A]/35 hover:border-[#E9A000] text-xs font-medium text-white hover:text-[#E9A000] transition-colors rounded-[9px] tabular-nums"
                   >
-                    {social.id === 'linkedin' && <Share2 className="w-4 h-4" />}
-                    {social.id === 'facebook' && <Globe className="w-4 h-4" />}
-                    {social.id === 'instagram' && <Mail className="w-4 h-4" />}
-                  </button>
+                    <MessageCircle className="w-3.5 h-3.5 text-[#E9A000] shrink-0" />
+                    <span>{phone.display}</span>
+                    <ExternalLink className="w-3 h-3 opacity-70" />
+                  </a>
                 ))}
               </div>
-              {socialNotice && (
-                <p className="mt-2.5 text-xs text-[#D6A23A]" role="status">
-                  {socialNotice}
-                </p>
+
+              {verifiedSocialLinks.length > 0 && (
+                <div className="flex items-center gap-3 pt-2">
+                  {verifiedSocialLinks.map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="w-9 h-9 flex items-center justify-center border border-white/15 hover:border-[#E9A000] text-white/75 hover:text-[#E9A000] transition-colors rounded-[8px]"
+                    >
+                      {social.id === 'linkedin' && <Share2 className="w-4 h-4" />}
+                      {social.id === 'facebook' && <Globe className="w-4 h-4" />}
+                      {social.id === 'instagram' && <Mail className="w-4 h-4" />}
+                    </a>
+                  ))}
+                </div>
               )}
             </div>
           </div>
@@ -76,8 +82,7 @@ export function Footer() {
                 { label: 'Início', path: '/' },
                 { label: 'Sobre Nós', path: '/sobre-nos' },
                 { label: 'Serviços', path: '/servicos' },
-                { label: 'Portfólio', path: '/portfolio' },
-                { label: 'Sectores de Actuação', path: '/sectores-de-actuacao' },
+                { label: 'Sectores', path: '/sectores-de-actuacao' },
                 { label: 'Contactos', path: '/contactos' },
               ].map((item) => (
                 <li key={item.path}>

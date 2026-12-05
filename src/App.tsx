@@ -1,21 +1,21 @@
 import { useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { getProjectBySlug } from './data/portfolio';
+import { WelcomeExperienceModal } from './components/WelcomeExperienceModal';
 import { getServiceBySlug } from './data/services';
 import { AboutPage } from './pages/AboutPage';
-import { CaseStudyPage } from './pages/CaseStudyPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { IndustriesPage } from './pages/IndustriesPage';
-import { PortfolioPage } from './pages/PortfolioPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { RouterProvider, useRouter } from './router/RouterContext';
 
 function PageContent() {
   const { pathname, navigate } = useRouter();
+  const shouldReduceMotion = useReducedMotion();
 
   let title = 'Sheiza Servers S.U. Lda — Consultoria Empresarial em Moçambique';
   let description =
@@ -43,21 +43,6 @@ function PageContent() {
       pageElement = <ServiceDetailPage service={service} />;
     } else {
       pageElement = <ServicesPage />;
-    }
-  } else if (pathname === '/portfolio') {
-    title = 'Portfólio e Casos de Sucesso — Sheiza Servers S.U. Lda';
-    description =
-      'Organizações em Moçambique que confiam na Sheiza Servers para Recursos Humanos, Contabilidade, Auditoria e Legalização de Empresas.';
-    pageElement = <PortfolioPage />;
-  } else if (pathname.startsWith('/portfolio/')) {
-    const slug = pathname.replace('/portfolio/', '');
-    const project = getProjectBySlug(slug);
-    if (project) {
-      title = `${project.clientName} — Portfólio Sheiza Servers S.U. Lda`;
-      description = project.shortDescription;
-      pageElement = <CaseStudyPage project={project} />;
-    } else {
-      pageElement = <PortfolioPage />;
     }
   } else if (pathname === '/sectores-de-actuacao') {
     title = 'Sectores de Actuação — Sheiza Servers S.U. Lda';
@@ -100,14 +85,29 @@ function PageContent() {
     if (metaDesc) {
       metaDesc.setAttribute('content', description);
     }
+    document.querySelectorAll('meta[name="theme-color"]').forEach((metaTheme) => {
+      metaTheme.setAttribute('content', '#020B24');
+    });
   }, [title, description]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#020B24]">
       <Navbar />
-      <main className="flex-1">{pageElement}</main>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.main
+          key={pathname}
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="flex-1"
+        >
+          {pageElement}
+        </motion.main>
+      </AnimatePresence>
       <Footer />
       <FloatingWhatsApp />
+      <WelcomeExperienceModal />
     </div>
   );
 }

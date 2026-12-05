@@ -66,6 +66,12 @@ export const WHY_CHOOSE_ITEMS = [
     iconKey: 'lightbulb' as const,
   },
   {
+    title: 'Resiliência',
+    description:
+      'Enfrentamos desafios complexos com serenidade, flexibilidade e visão orientada para o crescimento sustentável.',
+    iconKey: 'resilience' as const,
+  },
+  {
     title: 'Comprometimento',
     description:
       'Trabalhamos para entregar valor com responsabilidade, qualidade e dedicação.',
