@@ -8,7 +8,7 @@ import { CorporateImage } from './CorporateImage';
 import { ServiceIcon } from './ServiceIcon';
 import { SheizaLogo } from './SheizaLogo';
 
-const WELCOME_SESSION_KEY = 'sheiza_welcome_modal_seen_v1';
+const WELCOME_SESSION_KEY = 'sheiza_welcome_modal_seen_v2';
 
 const WELCOME_FEATURED_SLUGS = [
   'consultoria-empresarial',
@@ -180,13 +180,23 @@ export function WelcomeExperienceModal() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020B24] via-[#020B24]/35 to-transparent"
                 />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-3 left-3 w-8 h-8 rounded-[9px] bg-[#020B24]/85 backdrop-blur-sm border border-[#D6A23A]/45 flex items-center justify-center overflow-hidden shadow-md"
+                >
+                  <img
+                    src="/assets/aistudio/Nessita_Unhas_-_Ao_Domic_lio___1__2265a3f7.png"
+                    alt=""
+                    className="w-6 h-6 object-contain [transform:translate(-9.6%,1.2%)_scale(2)] pointer-events-none"
+                  />
+                </div>
               </div>
 
               {/* LEFT COLUMN: Compact Welcome Copy + 4 Featured Mini-Cards + CTAs */}
               <div className="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
                 <div>
                   <div className="mb-3">
-                    <SheizaLogo variant="dark" compact />
+                    <SheizaLogo variant="dark" />
                   </div>
 
                   <div className="w-10 h-0.5 bg-[#E9A000] mb-2.5" />
@@ -273,6 +283,16 @@ export function WelcomeExperienceModal() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#020B24] to-transparent"
                 />
                 <div className="absolute bottom-4 left-4 right-4">
+                  <div
+                    aria-hidden="true"
+                    className="w-8 h-8 mb-2 rounded-[9px] bg-[#020B24]/85 backdrop-blur-sm border border-[#D6A23A]/45 flex items-center justify-center overflow-hidden shadow-md"
+                  >
+                    <img
+                      src="/assets/aistudio/Nessita_Unhas_-_Ao_Domic_lio___1__2265a3f7.png"
+                      alt=""
+                      className="w-6 h-6 object-contain [transform:translate(-9.6%,1.2%)_scale(2)] pointer-events-none"
+                    />
+                  </div>
                   <p className="text-[10px] font-semibold tracking-widest uppercase text-[#E9A000] mb-0.5">
                     Maputo · Moçambique
                   </p>

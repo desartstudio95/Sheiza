@@ -70,8 +70,8 @@ export function FeaturedServicesBanner() {
             </div>
 
             {/* Bottom Horizontal Strip: 4 Featured Service Categories */}
-            <div className="border-t border-[#D6A23A]/20 bg-[#071630]/80 p-5 sm:p-6 lg:px-10 lg:py-7">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="border-t border-[#D6A23A]/20 bg-[#071630]/80 p-4 sm:p-5 lg:px-8 lg:py-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {featuredServices.map((service) => (
                   <a
                     key={service.slug}
@@ -80,16 +80,16 @@ export function FeaturedServicesBanner() {
                       e.preventDefault();
                       navigate(service.route);
                     }}
-                    className="group p-4 bg-[#020B24]/85 hover:bg-[#0B1933] border border-[#D6A23A]/25 hover:border-[#E9A000] rounded-[14px] transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A000]"
+                    className="group p-3.5 bg-[#020B24]/85 hover:bg-[#0B1933] border border-[#D6A23A]/25 hover:border-[#E9A000] rounded-[14px] transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A000]"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="w-9 h-9 flex items-center justify-center bg-[#071630] border border-[#D6A23A]/40 group-hover:border-[#E9A000] text-[#E9A000] rounded-[9px] transition-transform duration-200 group-hover:scale-105">
-                          <ServiceIcon iconKey={service.iconKey} className="w-4 h-4" />
+                      <div className="flex items-center justify-between mb-2.5">
+                        <div className="w-8 h-8 flex items-center justify-center bg-[#071630] border border-[#D6A23A]/40 group-hover:border-[#E9A000] text-[#E9A000] rounded-[8px] transition-transform duration-200 group-hover:scale-105">
+                          <ServiceIcon iconKey={service.iconKey} className="w-3.5 h-3.5" />
                         </div>
                         <ArrowRight className="w-3.5 h-3.5 text-[#D6A23A]/65 group-hover:text-[#E9A000] transition-transform duration-200 group-hover:translate-x-0.5" />
                       </div>
-                      <h3 className="font-display font-bold text-base text-white mb-1.5 group-hover:text-[#E9A000] transition-colors">
+                      <h3 className="font-display font-bold text-[15px] text-white mb-1 group-hover:text-[#E9A000] transition-colors">
                         {service.title}
                       </h3>
                       <p className="text-xs text-white/70 leading-relaxed line-clamp-2">

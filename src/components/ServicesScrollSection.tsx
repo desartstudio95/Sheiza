@@ -170,7 +170,7 @@ export function ServicesScrollSection() {
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-3 lg:grid-cols-4 gap-4">
               {CORPORATE_SERVICES.map((service, idx) => (
                 <InteractiveServiceCard
                   key={service.slug}
@@ -187,9 +187,9 @@ export function ServicesScrollSection() {
         <div
           ref={desktopSectionRef}
           className="hidden lg:block relative"
-          style={{ height: 'clamp(1650px, 210vh, 2150px)' }}
+          style={{ height: 'clamp(1450px, 185vh, 1900px)' }}
         >
-          <div className="sticky top-0 h-screen min-h-[560px] max-h-[800px] flex flex-col justify-center overflow-hidden pt-20 pb-8">
+          <div className="sticky top-0 h-screen min-h-[540px] max-h-[780px] flex flex-col justify-center overflow-hidden pt-20 pb-8">
             {/* Subtle Ambient Navy Depth */}
             <div
               aria-hidden="true"
@@ -198,7 +198,7 @@ export function ServicesScrollSection() {
 
             <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               {/* Section Header + Quick Step Arrows */}
-              <div className="flex items-end justify-between gap-6 mb-7">
+              <div className="flex items-end justify-between gap-6 mb-5">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold tracking-widest uppercase text-[#E9A000] mb-2">
                     As Nossas Soluções
@@ -253,12 +253,12 @@ export function ServicesScrollSection() {
                 <motion.div
                   ref={trackRef}
                   style={{ x: trackX }}
-                  className="flex items-stretch gap-4 w-max will-change-transform py-2"
+                  className="flex items-stretch gap-3.5 w-max will-change-transform py-2"
                 >
                   {CORPORATE_SERVICES.map((service, idx) => (
                     <div
                       key={service.slug}
-                      className="w-[268px] xl:w-[288px] shrink-0"
+                      className="w-[232px] xl:w-[248px] shrink-0"
                     >
                       <InteractiveServiceCard
                         service={service}
@@ -272,7 +272,7 @@ export function ServicesScrollSection() {
               </div>
 
               {/* Gold Progress Bar + Direct Step Controls */}
-              <div className="mt-6">
+              <div className="mt-5">
                 <ServicesProgressIndicator
                   services={CORPORATE_SERVICES}
                   activeIndex={desktopActiveIndex}
@@ -313,7 +313,7 @@ export function ServicesScrollSection() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             {CORPORATE_SERVICES.map((service, idx) => (
               <div
                 key={service.slug}
