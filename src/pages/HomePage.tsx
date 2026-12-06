@@ -211,8 +211,24 @@ export function HomePage() {
       <ServicesScrollSection />
 
       {/* SECTION 04 — WHY CHOOSE SHEIZA SERVERS? (5 OFFICIAL CORE VALUES) */}
-      <section className="bg-[#071630] text-white pt-12 pb-4 lg:pt-16 lg:pb-6 border-t border-white/5">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[#071630] text-white pt-12 pb-4 lg:pt-16 lg:pb-6 border-t border-white/5 overflow-hidden">
+        {/* Subtle Blurred Brand Emblem Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <img
+            src="/assets/aistudio/Nessita_Unhas_-_Ao_Domic_lio___2__ae98bc31.png"
+            alt=""
+            className="w-full h-full object-cover object-center scale-110 blur-[8px] sm:blur-[10px] opacity-[0.15] select-none"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-[#071630]/55" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(7,22,48,0.9)_80%,#071630_100%)]" />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-xl mx-auto mb-10">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#D6A23A] mb-2">
@@ -243,7 +259,7 @@ export function HomePage() {
             ))}
           </div>
         </div>
-        <CurvedSeparator fillColor="#020B24" />
+        <CurvedSeparator fillColor="#020B24" className="relative z-10" />
       </section>
 
       {/* SECTION 05 — HUMAN RESOURCES AND RECRUITMENT */}
