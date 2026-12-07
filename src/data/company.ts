@@ -2,6 +2,7 @@ export const COMPANY_INFO = {
   legalName: 'SHEIZA SERVERS S.U. LDA',
   shortName: 'Sheiza Servers',
   legalStructure: 'Sociedade Unipessoal por Quotas',
+  nuit: '402261196',
   country: 'Moçambique',
   headquarters: 'Maputo, Moçambique',
   address: 'Bairro da Malhangalene, Rua da Resistência, Nº 60, Maputo, Moçambique',
@@ -28,8 +29,16 @@ export const COMPANY_INFO = {
     'Ser uma empresa de referência em consultoria e serviços empresariais, reconhecida pela qualidade, credibilidade e excelência.',
   socialLinks: [
     { id: 'linkedin', label: 'LinkedIn', href: '' },
-    { id: 'facebook', label: 'Facebook', href: '' },
-    { id: 'instagram', label: 'Instagram', href: '' },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      href: 'https://www.facebook.com/share/18tzLxV56s/',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/sheiza.servers?lqvp=ZmdncTZvcjZ1MTJj',
+    },
   ],
 } as const;
 

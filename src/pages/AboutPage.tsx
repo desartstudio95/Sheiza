@@ -83,6 +83,14 @@ export function AboutPage() {
                     </div>
                     <div>
                       <dt className="text-xs uppercase tracking-wider text-[#111827]/60 mb-1">
+                        NUIT
+                      </dt>
+                      <dd className="font-semibold text-[#020B24] tabular-nums">
+                        {COMPANY_INFO.nuit}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs uppercase tracking-wider text-[#111827]/60 mb-1">
                         País
                       </dt>
                       <dd className="font-semibold text-[#020B24]">

@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  FileText,
   Mail,
   MapPin,
   MessageCircle,
@@ -114,7 +115,43 @@ export function ContactPage() {
                       </a>
                     </div>
                   </li>
+
+                  <li className="flex items-start gap-3.5">
+                    <FileText className="w-5 h-5 text-[#E9A000] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-white/60 mb-1">
+                        NUIT
+                      </span>
+                      <span className="text-white font-medium tabular-nums">
+                        {COMPANY_INFO.nuit}
+                      </span>
+                    </div>
+                  </li>
                 </ul>
+
+                {COMPANY_INFO.socialLinks.some((s) => Boolean(s.href)) && (
+                  <div className="mt-6 pt-5 border-t border-white/10">
+                    <span className="block text-xs uppercase tracking-wider text-white/60 mb-3">
+                      Redes Sociais Oficiais
+                    </span>
+                    <div className="flex flex-wrap gap-2.5">
+                      {COMPANY_INFO.socialLinks
+                        .filter((s) => Boolean(s.href))
+                        .map((social) => (
+                          <a
+                            key={social.id}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#071630] hover:bg-[#0B1933] border border-[#D6A23A]/35 hover:border-[#E9A000] text-xs font-medium text-white hover:text-[#E9A000] rounded-[9px] transition-colors"
+                          >
+                            <span>{social.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-[#E9A000]" />
+                          </a>
+                        ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Direct WhatsApp Options */}
