@@ -97,9 +97,9 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
               <div className="border border-[#D6A23A]/40 p-1.5 bg-[#071630] rounded-[16px] shadow-xl shadow-black/30">
                 <CorporateImage
                   src={CORPORATE_IMAGES[service.imageKey]}
-                  alt={service.title}
+                  alt={service.imageAlt}
                   priority
-                  className="w-full h-56 sm:h-64 object-cover rounded-[12px]"
+                  className="w-full h-56 sm:h-64 object-cover object-[center_20%] rounded-[12px]"
                 />
               </div>
             </div>
@@ -131,17 +131,45 @@ export function ServiceDetailPage({ service }: ServiceDetailPageProps) {
 
             <div className="lg:col-span-7">
               <Reveal delay={0.06}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {service.scopeItems.map((item) => (
-                    <div
-                      key={item}
-                      className="p-4 sm:p-5 bg-[#F5F6F8] border border-[#E8EBF0] rounded-[14px] flex items-start gap-3"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-[#E9A000] shrink-0 mt-0.5" />
-                      <span className="text-sm font-medium text-[#020B24]">{item}</span>
-                    </div>
-                  ))}
-                </div>
+                {service.scopeGroups && service.scopeGroups.length > 0 ? (
+                  <div className="space-y-4">
+                    {service.scopeGroups.map((group) => (
+                      <div
+                        key={group.title}
+                        className="p-5 bg-[#F5F6F8] border border-[#E8EBF0] rounded-[14px]"
+                      >
+                        <h3 className="text-xs font-semibold uppercase tracking-widest text-[#D6A23A] mb-3.5">
+                          {group.title}
+                        </h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {group.items.map((item) => (
+                            <div
+                              key={item}
+                              className="flex items-start gap-2.5 bg-white border border-[#E8EBF0] rounded-[10px] p-3"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-[#E9A000] shrink-0 mt-0.5" />
+                              <span className="text-sm font-medium text-[#020B24] leading-snug">
+                                {item}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {service.scopeItems.map((item) => (
+                      <div
+                        key={item}
+                        className="p-4 sm:p-5 bg-[#F5F6F8] border border-[#E8EBF0] rounded-[14px] flex items-start gap-3"
+                      >
+                        <CheckCircle2 className="w-5 h-5 text-[#E9A000] shrink-0 mt-0.5" />
+                        <span className="text-sm font-medium text-[#020B24]">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </Reveal>
             </div>
           </div>

@@ -62,7 +62,6 @@ export function ServicesPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-12">
           {CORPORATE_SERVICES.map((service, idx) => {
             const isDarkBlock = idx % 2 === 1;
-            const hasFeaturedPhoto = idx === 0 || idx === 3;
 
             return (
               <Reveal key={service.slug}>
@@ -108,19 +107,17 @@ export function ServicesPage() {
                         {service.fullIntro}
                       </p>
 
-                      {hasFeaturedPhoto && (
-                        <div
-                          className={`mb-6 overflow-hidden rounded-[12px] border ${
-                            isDarkBlock ? 'border-[#D6A23A]/30' : 'border-[#E8EBF0]'
-                          }`}
-                        >
-                          <CorporateImage
-                            src={CORPORATE_IMAGES[service.imageKey]}
-                            alt={service.title}
-                            className="w-full h-40 object-cover"
-                          />
-                        </div>
-                      )}
+                      <div
+                        className={`mb-6 overflow-hidden rounded-[12px] border ${
+                          isDarkBlock ? 'border-[#D6A23A]/30' : 'border-[#E8EBF0]'
+                        }`}
+                      >
+                        <CorporateImage
+                          src={CORPORATE_IMAGES[service.imageKey]}
+                          alt={service.imageAlt}
+                          className="w-full h-44 object-cover object-[center_20%]"
+                        />
+                      </div>
 
                       <div className="flex flex-wrap gap-3">
                         <button
@@ -165,20 +162,66 @@ export function ServicesPage() {
                         >
                           Âmbito de Actuação
                         </h3>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
-                          {service.scopeItems.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5 text-sm">
-                              <Check className="w-4 h-4 text-[#E9A000] shrink-0 mt-0.5" />
-                              <span
+                        {service.scopeGroups && service.scopeGroups.length > 0 ? (
+                          <div className="space-y-5">
+                            {service.scopeGroups.map((group, groupIdx) => (
+                              <div
+                                key={group.title}
                                 className={
-                                  isDarkBlock ? 'text-white/85' : 'text-[#111827]/85'
+                                  groupIdx > 0
+                                    ? `pt-4 border-t ${
+                                        isDarkBlock
+                                          ? 'border-white/10'
+                                          : 'border-[#E8EBF0]'
+                                      }`
+                                    : ''
                                 }
                               >
-                                {item}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
+                                <h4
+                                  className={`text-[11px] font-semibold uppercase tracking-wider mb-2.5 ${
+                                    isDarkBlock ? 'text-[#D6A23A]' : 'text-[#020B24]/70'
+                                  }`}
+                                >
+                                  {group.title}
+                                </h4>
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                                  {group.items.map((item) => (
+                                    <li
+                                      key={item}
+                                      className="flex items-start gap-2.5 text-sm"
+                                    >
+                                      <Check className="w-4 h-4 text-[#E9A000] shrink-0 mt-0.5" />
+                                      <span
+                                        className={
+                                          isDarkBlock
+                                            ? 'text-white/85'
+                                            : 'text-[#111827]/85'
+                                        }
+                                      >
+                                        {item}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                            {service.scopeItems.map((item) => (
+                              <li key={item} className="flex items-start gap-2.5 text-sm">
+                                <Check className="w-4 h-4 text-[#E9A000] shrink-0 mt-0.5" />
+                                <span
+                                  className={
+                                    isDarkBlock ? 'text-white/85' : 'text-[#111827]/85'
+                                  }
+                                >
+                                  {item}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         <p
                           className={`mt-6 pt-5 border-t text-xs leading-relaxed ${
                             isDarkBlock

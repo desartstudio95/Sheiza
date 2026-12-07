@@ -79,7 +79,7 @@ export function InteractiveServiceCard({
         </h3>
 
         <p
-          className={`text-xs leading-relaxed mb-3 line-clamp-3 transition-colors duration-200 ${
+          className={`text-xs leading-relaxed mb-3 line-clamp-4 transition-colors duration-200 ${
             isActive ? 'text-white/85' : 'text-white/70 group-hover:text-white/80'
           }`}
         >

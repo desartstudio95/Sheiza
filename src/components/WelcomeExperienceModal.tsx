@@ -237,7 +237,7 @@ export function WelcomeExperienceModal() {
                           <h3 className="font-display font-bold text-[13px] text-white group-hover:text-[#E9A000] transition-colors leading-snug mb-0.5">
                             {service.title}
                           </h3>
-                          <p className="text-[11px] text-white/65 leading-snug line-clamp-1">
+                          <p className="text-[11px] text-white/65 leading-snug line-clamp-2">
                             {service.shortDescription}
                           </p>
                         </div>

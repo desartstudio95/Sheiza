@@ -44,6 +44,10 @@ export const CORPORATE_IMAGES = {
   hrRecruitment: '/src/assets/images/hr_recruitment_interview_1796136067971.jpg',
   financeAudit: '/src/assets/images/finance_audit_team_1796136068391.jpg',
   corporateTeam: '/src/assets/images/corporate_team_cta_1796136069833.jpg',
+  businessStrategy: '/src/assets/images/business_strategy_consulting_1796595215159.jpg',
+  legalizationDocs: '/src/assets/images/company_legalization_docs_1796595214902.jpg',
+  salesMentoring: '/src/assets/images/sales_mentoring_workshop_1796595213481.jpg',
+  adminProcesses: '/src/assets/images/administrative_records_office_1796595214284.jpg',
 } as const;
 
 export const WHY_CHOOSE_ITEMS = [
